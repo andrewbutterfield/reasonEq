@@ -77,6 +77,21 @@ Most recent first...
 
   - `Typing` bugs.
 
+    **PLAN**
+
+    We add a new constructor `DT` to var-data, denoting a default type.
+
+    For typing, we ignore this information, 
+    allowing the typing to determine what the most general type is.
+    
+    When `typeInference` returns (called in  `mkTypedAsn`) 
+    we then check the inferred type: 
+    if it is a type-var generated during type inferencing, 
+    then we use the default.
+    Otherwise we stick with the inferred type.
+
+    This requires that we can distinguish "regular" type variables from generated ones. We now use a tilde `~` followed by a natural number.
+
     Current one solved by replacing `⟨x⟩` by `x : nil`. 
     The former is not properly defined.
     

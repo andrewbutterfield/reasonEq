@@ -81,6 +81,11 @@ Most recent first...
 
     We add a new constructor `DT` to var-data, denoting a default type.
 
+    *in progress*  We have defined `DefaultType`.
+    
+    We need to do a lot with `VarData` (use,save/restore,gen/load,...).
+    Currently the file handling is ok.
+
     For typing, we ignore this information, 
     allowing the typing to determine what the most general type is.
     

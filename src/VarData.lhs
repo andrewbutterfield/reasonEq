@@ -8,7 +8,7 @@ LICENSE: BSD3, see file LICENSE at reasonEq root
 {-# LANGUAGE PatternSynonyms #-}
 module VarData ( 
   VarMatchRole
-, pattern KnownTerm, pattern KnownVar
+, pattern KnownTerm, pattern KnownVar, pattern DefaultType
 , pattern GenericVar, pattern InstanceVar, pattern UnknownVar
 , isKnownTerm, isKnownVar
 , vmrConst, vmrType, vmrInst
@@ -120,6 +120,7 @@ We use the unknown category when a variable lookup fails.
 data VarMatchRole -- Variable Matching Role
   =  KT Term     -- Known Term
   |  KV Type (Maybe Subable) -- Known Variable
+  |  DT Type     -- Default Type ! used if var-type is a generated type-var
   |  KG          -- Generic Variable
   |  KI Variable -- Instance Variable ! variable must be known as generic
   |  UV          -- Unknown Variable
@@ -127,6 +128,7 @@ data VarMatchRole -- Variable Matching Role
 
 pattern KnownTerm trm     = KT trm
 pattern KnownVar typ sub  = KV typ sub
+pattern DefaultType typ   = DT typ
 pattern GenericVar        = KG
 pattern InstanceVar v     = KI v
 pattern UnknownVar        = UV

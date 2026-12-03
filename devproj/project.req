@@ -6,35 +6,6 @@ END THEORIES
 CURRTHEORY = Lists
 BEGIN LIVE-PROOFS
 BEGIN MAP LIVE-PROOFS
-("Lists","cat_nil")
-BEGIN LIVE-PROOF
-TH-NAME: Lists
-CJ-NAME: cat_nil
-CONJ = ASN (C (TG (Id "B" 0)) True (Id "eq" 0) [C T True (Id "cat" 0) [V (TG (Id "B" 0)) (VR (Id "sigma" 0,VP,WS)),V (TC (Id "star" 0) [TV (Id "t" 0)]) (VR (Id "nil" 0,VO,WS))],V (TG (Id "B" 0)) (VR (Id "sigma" 0,VP,WS))],SCD [] (fromList []))
-SIDE = SCD [] (fromList [])
-STRAT red-All
-BEGIN PRFSET
-MM = 30
-MS = 10
-BD = False
-MO = CollapseDefs
-TM = True
-TL = True
-TS = True
-FV = True
-END PRFSET
-BEGIN SEQZIP
-TERMZIP = (C T True (Id "cat" 0) [V (TC (Id "star" 0) [TV (Id "t" 0)]) (VR (Id "nil" 0,VO,WS)),V (TC (Id "star" 0) [TV (Id "t" 0)]) (VR (Id "nil" 0,VO,WS))],[(1,Cons' (TG (Id "B" 0)) True (Id "eq" 0) [] [V (TC (Id "star" 0) [TV (Id "t" 0)]) (VR (Id "nil" 0,VO,WS))]),(1,Cons' (TG (Id "B" 0)) True (Id "and" 0) [] [C (TG (Id "B" 0)) True (Id "imp" 0) [C (TG (Id "B" 0)) True (Id "eq" 0) [C T True (Id "cat" 0) [V (TG (Id "B" 0)) (VR (Id "sigma" 0,VP,WS)),V (TC (Id "star" 0) [TV (Id "t" 0)]) (VR (Id "nil" 0,VO,WS))],V (TG (Id "B" 0)) (VR (Id "sigma" 0,VP,WS))],S (TG (Id "B" 0)) (C (TG (Id "B" 0)) True (Id "eq" 0) [C T True (Id "cat" 0) [V (TG (Id "B" 0)) (VR (Id "sigma" 0,VP,WS)),V (TC (Id "star" 0) [TV (Id "t" 0)]) (VR (Id "nil" 0,VO,WS))],V (TG (Id "B" 0)) (VR (Id "sigma" 0,VP,WS))]) (SN (fromList [(VR (Id "sigma" 0,VP,WS),C T True (Id "cons" 0) [V T (VR (Id "x" 0,VO,WS)),V (TG (Id "B" 0)) (VR (Id "sigma" 0,VP,WS))])]) (fromList []))]])])
-BEGIN SEQUENT'
-SIDECOND = SCD [] (fromList [])
-LAWS' = CLaws' {hyp0 = Theory {thName = "H.cat_nil", thDeps = [], known = VD ("",fromList [],fromList [],fromList []), laws = [], proofs = [], lwkinds = ClassifiedLaws {simps = [], folds = []}, conjs = []}, whichC = Lft, otherC = K (TG (Id "B" 0)) (VB True)}
-END SEQUENT'
-END SEQZIP
-BEGIN LIST STEPS
-(Substitute [1],ASN (C (TG (Id "B" 0)) True (Id "and" 0) [S (TG (Id "B" 0)) (C (TG (Id "B" 0)) True (Id "eq" 0) [C T True (Id "cat" 0) [V (TG (Id "B" 0)) (VR (Id "sigma" 0,VP,WS)),V (TC (Id "star" 0) [TV (Id "t" 0)]) (VR (Id "nil" 0,VO,WS))],V (TG (Id "B" 0)) (VR (Id "sigma" 0,VP,WS))]) (SN (fromList [(VR (Id "sigma" 0,VP,WS),V (TC (Id "star" 0) [TV (Id "t" 0)]) (VR (Id "nil" 0,VO,WS)))]) (fromList [])),C (TG (Id "B" 0)) True (Id "imp" 0) [C (TG (Id "B" 0)) True (Id "eq" 0) [C T True (Id "cat" 0) [V (TG (Id "B" 0)) (VR (Id "sigma" 0,VP,WS)),V (TC (Id "star" 0) [TV (Id "t" 0)]) (VR (Id "nil" 0,VO,WS))],V (TG (Id "B" 0)) (VR (Id "sigma" 0,VP,WS))],S (TG (Id "B" 0)) (C (TG (Id "B" 0)) True (Id "eq" 0) [C T True (Id "cat" 0) [V (TG (Id "B" 0)) (VR (Id "sigma" 0,VP,WS)),V (TC (Id "star" 0) [TV (Id "t" 0)]) (VR (Id "nil" 0,VO,WS))],V (TG (Id "B" 0)) (VR (Id "sigma" 0,VP,WS))]) (SN (fromList [(VR (Id "sigma" 0,VP,WS),C T True (Id "cons" 0) [V T (VR (Id "x" 0,VO,WS)),V (TG (Id "B" 0)) (VR (Id "sigma" 0,VP,WS))])]) (fromList []))]],SCD [] (fromList [])))
-(UseLaw (ByMatch (MEV 1)) "list_induction" (BD (fromList [(Id "B" 0,TG (Id "B" 0))],fromList [((Id "LP" 0,VP),BT (C (TG (Id "B" 0)) True (Id "eq" 0) [C T True (Id "cat" 0) [V (TG (Id "B" 0)) (VR (Id "sigma" 0,VP,WS)),V (TC (Id "star" 0) [TV (Id "t" 0)]) (VR (Id "nil" 0,VO,WS))],V (TG (Id "B" 0)) (VR (Id "sigma" 0,VP,WS))])),((Id "nil" 0,VO),BV (VR (Id "nil" 0,VO,WS))),((Id "sigma" 0,VP),BV (VR (Id "sigma" 0,VP,WS))),((Id "x" 0,VO),BV (VR (Id "x" 0,VO,WS)))],fromList [],fromList [])) [],ASN (C (TG (Id "B" 0)) True (Id "eq" 0) [C T True (Id "cat" 0) [V (TG (Id "B" 0)) (VR (Id "sigma" 0,VP,WS)),V (TC (Id "star" 0) [TV (Id "t" 0)]) (VR (Id "nil" 0,VO,WS))],V (TG (Id "B" 0)) (VR (Id "sigma" 0,VP,WS))],SCD [] (fromList [])))
-END LIST STEPS
-END LIVE-PROOF
 END MAP LIVE-PROOFS
 END LIVE-PROOFS
 END REQSTATE

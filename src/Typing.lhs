@@ -12,6 +12,7 @@ module Typing ( TypeVariable
               , TermVariable
               , Env
               , TypeEnv(..)
+              , isGenTypeVar
               , typeInference
               , CanonicalMap
               , typeVarEquivalence
@@ -287,8 +288,8 @@ for a generally fixed prefix, and with an ascending numeric postfix.
 
 \begin{code}
 type FreshInts = [Int] -- should be an infinite strictly ascending list
-newTypeVariable :: FreshInts -> String -> (FreshInts,Type)
-newTypeVariable (fi:fis) prefix = (fis,TypeVar $ jId (prefix++show fi))
+newTypeVariable :: FreshInts -> Char -> (FreshInts,Type)
+newTypeVariable (fi:fis) prefix = (fis,TypeVar $ jId (prefix : show fi))
 \end{code}
 We will choose to use uppercase `A' as the fixed prefix,
 and expect all type-variables in theories
@@ -299,7 +300,10 @@ with canonical representatives, discussed below.
 \begin{code}
 newTyVar :: FreshInts -> (FreshInts,Type)
 newTyVar fis = newTypeVariable fis genTypeRoot
-genTypeRoot = "~" -- higher than A-Z,a-z
+genTypeRoot = '~' -- higher than A-Z,a-z
+isGenTypeVar :: TypeVariable -> Bool
+isGenTypeVar (Identifier (c:_) _)  =  c == genTypeRoot
+isGenTypeVar _                     =  False
 \end{code}
 
 
@@ -732,7 +736,7 @@ hdConsTl = M.fromList
     , (_4, TypeCons star [TypeVar _3])
     , (_5, FunType (TypeCons star [TypeVar _3]) (TypeCons star [TypeVar _3]))
     , ( t, TypeVar _3)]
-  where mktyvar n = jId (genTypeRoot++show n)
+  where mktyvar n = jId (genTypeRoot : show n)
         [_1,_2,_3,_4,_5] = map mktyvar  [1..5]
         star = jId "*"
         t = jId "t"

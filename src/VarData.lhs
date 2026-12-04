@@ -417,16 +417,15 @@ and that the variable we are linking to is present as generic.
 For now we expect both variables to have the same class and temporality.
 \begin{code}
 addInstanceVar ivar gvar vt@(VD (nm,vtable,stable,dtable))
- | whatVar ivar /= whatVar gvar = fail "addInstanceVar: class mismatch."
- | timeVar ivar /= timeVar gvar = fail "addInstanceVar: temporality mismatch."
- | otherwise
-     = case M.lookup ivar vtable of
-         Just _ -> fail "addInstanceVar: variable already present"
-         Nothing
-          -> case M.lookup gvar vtable of
-               Just KG
-                -> return $ VD (nm,M.insert ivar (KI gvar) vtable, stable, dtable )
-               _ -> fail "addInstanceVar: no such generic variable"
+  | whatVar ivar /= whatVar gvar = aIVFail "class mismatch."
+  | timeVar ivar /= timeVar gvar = aIVFail "temporality mismatch."
+  | otherwise = case M.lookup ivar vtable of
+     Just _   ->  aIVFail "variable already present"
+     Nothing  ->  case M.lookup gvar vtable of
+       Just KG
+         ->  return $ VD (nm,M.insert ivar (KI gvar) vtable, stable, dtable )
+       _ ->  aIVFail "no such generic variable"
+  where aIVFail msg = fail ("addInstanceVar: "++msg)
 \end{code}
 
 \newpage

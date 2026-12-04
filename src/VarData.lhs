@@ -25,7 +25,7 @@ module VarData (
 , vTName, vTable, lvTable, dvTable
 , vtList, stList, dtList, d2sList
 , newVarTable, newNamedVarTable
-, addKnownConst, addKnownVar, addDefaultVar, addKnownConstructor
+, addKnownConst, addKnownVar, addKnownConstructor, addDefaultVar
 , addGenericVar, addInstanceVar
 , addKnownLListVar, addKnownSListVar
 , addKnownVarList , addKnownVarSet
@@ -401,7 +401,10 @@ addDefaultVar :: MonadFail m
 \end{code}
 A default-typed variable must not already exist as a known variable.
 \begin{code}
-addDefaultVar var typ tbl = fail "addDefaultVar NYI"
+addDefaultVar var typ (VD (nm,vtbl,stbl,dtbl))
+  = case M.lookup var vtbl of
+      Just _  -> fail "addDefaultVar: variable already present"
+      Nothing  ->  return $ VD (nm, M.insert var (DT typ) vtbl,stbl,dtbl )
 \end{code}
 
 \newpage

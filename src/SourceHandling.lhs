@@ -105,6 +105,8 @@ groupItems items = grp ([],[],[],[]) items
   grp (sfed,slced,swal,sjnoc) 
       (itm@(DeclVar _ _ _):items) = grp (sfed,itm:slced,swal,sjnoc) items
   grp (sfed,slced,swal,sjnoc) 
+      (itm@(DeclDFlt _ _ _):items) = grp (sfed,itm:slced,swal,sjnoc) items
+  grp (sfed,slced,swal,sjnoc) 
       (itm@(DeclDLVar _ _ _):items) = grp (sfed,itm:slced,swal,sjnoc) items
   grp (sfed,slced,swal,sjnoc) 
       (itm@(DeclASet _ _):items) = grp (sfed,itm:slced,swal,sjnoc) items
@@ -327,6 +329,7 @@ type Context = (Defaults,VarTable)
 \begin{code}
 isDeclItem :: Item -> Bool
 isDeclItem (DeclVar _ _ _)    =  True
+isDeclItem (DeclDFlt _ _ _)   =  True
 isDeclItem (DeclDLVar _ _ _)  =  True
 isDeclItem (DeclASet _ _)     =  True
 isDeclItem _                  =  False
@@ -350,6 +353,14 @@ decl2vtentry (DeclVar vclass dvar (KV sbbl typ)) (dflts,vtbl) = do
     Na  ->  addKnownVar var t vtbl
     SB  ->  addKnownConstructor var t True  vtbl
     NS  ->  addKnownConstructor var t False vtbl
+  return (dflts,vtbl')
+
+decl2vtentry (DeclDFlt vclass dvar typ) (dflts,vtbl) = do
+  let vc = vclass2varclass vclass
+  let (id,vw) = dynvar2idwhen dvar
+  let var = Vbl id vc vw -- dflts ?
+  let t = typ2type typ
+  vtbl' <- addDefaultVar var t vtbl
   return (dflts,vtbl')
 
 decl2vtentry (DeclDLVar vclass dvar dvars) (dflts,vtbl) = do
@@ -420,6 +431,9 @@ ass2asns ctxt swal sjnoc (Law ltyp dv tm sc : rest) = do
 ass2asns ctxt swal sjnoc (Conj dv tm sc : rest) = do
   cnj <- conj2Conj ctxt dv tm sc
   ass2asns ctxt swal (cnj:sjnoc) rest
+ass2asns ctxt swal sjnoc (itm : rest)
+  = fail ("asserts2asns: did not expect "++show itm)
+
 
 -- we only keep axioms in .utp files !
 law2Law :: MonadFail mf 
@@ -468,6 +482,9 @@ vmr2item :: (Variable, VarMatchRole) -> Item
 vmr2item (v,(KnownVar typ msub))
   = let (vcls,dynvar) = v2cdyn v
     in  DeclVar vcls dynvar (KV (msubable2sbbl msub) (type2typ typ))
+vmr2item (v,(DefaultType typ))
+  = let (vcls,dynvar) = v2cdyn v
+    in DeclDFlt vcls dynvar (type2typ typ)
 -- NYI:
 -- KnownTerm trm
 -- GenericVar

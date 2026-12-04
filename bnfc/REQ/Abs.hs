@@ -19,6 +19,7 @@ data Item
     | DefPred [DynVar]
     | DefStatic [DynVar]
     | DeclVar VClass DynVar VarRole
+    | DeclDFlt VClass DynVar Typ
     | DeclDLVar VClass DynVar [DynVar]
     | DeclASet VClass DynVar
     | Law LawType DynVar Trm SCond

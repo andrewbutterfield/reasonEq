@@ -61,46 +61,47 @@ import REQ.Lex
   'Conjecture' { PT _ (TS _ 30)     }
   'DclASet'    { PT _ (TS _ 31)     }
   'DclDLVar'   { PT _ (TS _ 32)     }
-  'DclVar'     { PT _ (TS _ 33)     }
-  'Exp'        { PT _ (TS _ 34)     }
-  'ExprVars'   { PT _ (TS _ 35)     }
-  'False'      { PT _ (TS _ 36)     }
-  'Iter'       { PT _ (TS _ 37)     }
-  'Law'        { PT _ (TS _ 38)     }
-  'NA'         { PT _ (TS _ 39)     }
-  'NS'         { PT _ (TS _ 40)     }
-  'Obs'        { PT _ (TS _ 41)     }
-  'ObsVars'    { PT _ (TS _ 42)     }
-  'Prd'        { PT _ (TS _ 43)     }
-  'PredVars'   { PT _ (TS _ 44)     }
-  'SB'         { PT _ (TS _ 45)     }
-  'SC'         { PT _ (TS _ 46)     }
-  'StaticVars' { PT _ (TS _ 47)     }
-  'Sub'        { PT _ (TS _ 48)     }
-  'SubL'       { PT _ (TS _ 49)     }
-  'SubV'       { PT _ (TS _ 50)     }
-  'Theory'     { PT _ (TS _ 51)     }
-  'True'       { PT _ (TS _ 52)     }
-  'VSC'        { PT _ (TS _ 53)     }
-  '['          { PT _ (TS _ 54)     }
-  '[.'         { PT _ (TS _ 55)     }
-  '\\/'        { PT _ (TS _ 56)     }
-  ']'          { PT _ (TS _ 57)     }
-  'assumed'    { PT _ (TS _ 58)     }
-  'axiom'      { PT _ (TS _ 59)     }
-  'covby'      { PT _ (TS _ 60)     }
-  'dcovby'     { PT _ (TS _ 61)     }
-  'disj'       { PT _ (TS _ 62)     }
-  'fresh'      { PT _ (TS _ 63)     }
-  'lst'        { PT _ (TS _ 64)     }
-  'none'       { PT _ (TS _ 65)     }
-  'proven'     { PT _ (TS _ 66)     }
-  'std'        { PT _ (TS _ 67)     }
-  'tbot'       { PT _ (TS _ 68)     }
-  'ttop'       { PT _ (TS _ 69)     }
-  'var'        { PT _ (TS _ 70)     }
-  '|'          { PT _ (TS _ 71)     }
-  '~'          { PT _ (TS _ 72)     }
+  'DclDflt'    { PT _ (TS _ 33)     }
+  'DclVar'     { PT _ (TS _ 34)     }
+  'Exp'        { PT _ (TS _ 35)     }
+  'ExprVars'   { PT _ (TS _ 36)     }
+  'False'      { PT _ (TS _ 37)     }
+  'Iter'       { PT _ (TS _ 38)     }
+  'Law'        { PT _ (TS _ 39)     }
+  'NA'         { PT _ (TS _ 40)     }
+  'NS'         { PT _ (TS _ 41)     }
+  'Obs'        { PT _ (TS _ 42)     }
+  'ObsVars'    { PT _ (TS _ 43)     }
+  'Prd'        { PT _ (TS _ 44)     }
+  'PredVars'   { PT _ (TS _ 45)     }
+  'SB'         { PT _ (TS _ 46)     }
+  'SC'         { PT _ (TS _ 47)     }
+  'StaticVars' { PT _ (TS _ 48)     }
+  'Sub'        { PT _ (TS _ 49)     }
+  'SubL'       { PT _ (TS _ 50)     }
+  'SubV'       { PT _ (TS _ 51)     }
+  'Theory'     { PT _ (TS _ 52)     }
+  'True'       { PT _ (TS _ 53)     }
+  'VSC'        { PT _ (TS _ 54)     }
+  '['          { PT _ (TS _ 55)     }
+  '[.'         { PT _ (TS _ 56)     }
+  '\\/'        { PT _ (TS _ 57)     }
+  ']'          { PT _ (TS _ 58)     }
+  'assumed'    { PT _ (TS _ 59)     }
+  'axiom'      { PT _ (TS _ 60)     }
+  'covby'      { PT _ (TS _ 61)     }
+  'dcovby'     { PT _ (TS _ 62)     }
+  'disj'       { PT _ (TS _ 63)     }
+  'fresh'      { PT _ (TS _ 64)     }
+  'lst'        { PT _ (TS _ 65)     }
+  'none'       { PT _ (TS _ 66)     }
+  'proven'     { PT _ (TS _ 67)     }
+  'std'        { PT _ (TS _ 68)     }
+  'tbot'       { PT _ (TS _ 69)     }
+  'ttop'       { PT _ (TS _ 70)     }
+  'var'        { PT _ (TS _ 71)     }
+  '|'          { PT _ (TS _ 72)     }
+  '~'          { PT _ (TS _ 73)     }
   L_integ      { PT _ (TI $$)       }
   L_DynVar     { PT _ (T_DynVar $$) }
 
@@ -126,6 +127,7 @@ Item
   | 'PredVars' ListDynVar '.' { REQ.Abs.DefPred $2 }
   | 'StaticVars' ListDynVar '.' { REQ.Abs.DefStatic $2 }
   | 'DclVar' VClass DynVar '.' VarRole '.' { REQ.Abs.DeclVar $2 $3 $5 }
+  | 'DclDflt' VClass DynVar '.' Typ '.' { REQ.Abs.DeclDFlt $2 $3 $5 }
   | 'DclDLVar' VClass DynVar '.' ListDynVar '.' { REQ.Abs.DeclDLVar $2 $3 $5 }
   | 'DclASet' VClass DynVar '.' { REQ.Abs.DeclASet $2 $3 }
   | 'Law' LawType DynVar '.' Trm '.' SCond { REQ.Abs.Law $2 $3 $5 $7 }

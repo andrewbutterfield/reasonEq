@@ -30,6 +30,7 @@ transItem x = case x of
   REQ.Abs.DefPred dynvars -> failure x
   REQ.Abs.DefStatic dynvars -> failure x
   REQ.Abs.DeclVar vclass dynvar varrole -> failure x
+  REQ.Abs.DeclDFlt vclass dynvar typ -> failure x
   REQ.Abs.DeclDLVar vclass dynvar dynvars -> failure x
   REQ.Abs.DeclASet vclass dynvar -> failure x
   REQ.Abs.Law lawtype dynvar trm scond -> failure x

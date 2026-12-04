@@ -194,7 +194,7 @@ eitherResIdent tv s = treeFind resWords
 -- | The keywords and symbols of the language organized as binary search tree.
 resWords :: BTree
 resWords =
-  b "Iter" 37
+  b "False" 37
     (b ";" 19
        (b "-" 10
           (b ")" 5
@@ -207,26 +207,27 @@ resWords =
           (b "==>" 24
              (b "==" 22 (b "<=" 21 (b "<" 20 N N) N) (b "===" 23 N N))
              (b ">=" 26 (b ">" 25 N N) (b "BndL" 27 N N)))
-          (b "DclVar" 33
+          (b "DclDflt" 33
              (b "DclASet" 31
                 (b "Conjecture" 30 (b "Close" 29 N N) N) (b "DclDLVar" 32 N N))
-             (b "ExprVars" 35 (b "Exp" 34 N N) (b "False" 36 N N)))))
-    (b "[." 55
-       (b "SC" 46
-          (b "ObsVars" 42
-             (b "NS" 40 (b "NA" 39 (b "Law" 38 N N) N) (b "Obs" 41 N N))
-             (b "PredVars" 44 (b "Prd" 43 N N) (b "SB" 45 N N)))
-          (b "Theory" 51
-             (b "SubL" 49
-                (b "Sub" 48 (b "StaticVars" 47 N N) N) (b "SubV" 50 N N))
-             (b "VSC" 53 (b "True" 52 N N) (b "[" 54 N N))))
-       (b "lst" 64
-          (b "covby" 60
-             (b "assumed" 58 (b "]" 57 (b "\\/" 56 N N) N) (b "axiom" 59 N N))
-             (b "disj" 62 (b "dcovby" 61 N N) (b "fresh" 63 N N)))
-          (b "ttop" 69
-             (b "std" 67 (b "proven" 66 (b "none" 65 N N) N) (b "tbot" 68 N N))
-             (b "|" 71 (b "var" 70 N N) (b "~" 72 N N)))))
+             (b "Exp" 35 (b "DclVar" 34 N N) (b "ExprVars" 36 N N)))))
+    (b "[." 56
+       (b "SC" 47
+          (b "Obs" 42
+             (b "NA" 40 (b "Law" 39 (b "Iter" 38 N N) N) (b "NS" 41 N N))
+             (b "PredVars" 45
+                (b "Prd" 44 (b "ObsVars" 43 N N) N) (b "SB" 46 N N)))
+          (b "Theory" 52
+             (b "SubL" 50
+                (b "Sub" 49 (b "StaticVars" 48 N N) N) (b "SubV" 51 N N))
+             (b "VSC" 54 (b "True" 53 N N) (b "[" 55 N N))))
+       (b "lst" 65
+          (b "covby" 61
+             (b "assumed" 59 (b "]" 58 (b "\\/" 57 N N) N) (b "axiom" 60 N N))
+             (b "disj" 63 (b "dcovby" 62 N N) (b "fresh" 64 N N)))
+          (b "ttop" 70
+             (b "std" 68 (b "proven" 67 (b "none" 66 N N) N) (b "tbot" 69 N N))
+             (b "|" 72 (b "var" 71 N N) (b "~" 73 N N)))))
   where
   b s n = B bs (TS bs n)
     where

@@ -9,6 +9,7 @@ DclVar Obs len . var SB star t -> Z .
 DclVar Obs nil . var NA star t .
 DclVar Obs pfx . var SB star t -> star t -> B .
 DclVar Obs rev . var SB star t -> star t .
+DclDflt Obs sigma . star t .
 DclVar Obs tl . var SB star t -> star t .
 
 Law axiom nil_cons_disj . nil == x : sigma === False . none
@@ -22,7 +23,7 @@ Law axiom nil_pfx_def . pfx (nil, sigma) . none
 Law axiom cons_pfx_def . pfx (x : s1, y : s2) === x == y /\ pfx (s1, s2) . none
 Law axiom s_pfx_nil . pfx (sigma, nil) === sigma == nil . none
 Law axiom rev_nil_def . rev (nil) == nil . none
-Law axiom rev_cons_def . rev (x : sigma) == rev (sigma) ++ x : nil . none
+Law axiom rev_cons_def . rev (x : sigma) == rev (sigma) ++ seq (x) . none
 Law axiom elems_nil_def . elems (nil) == emptyset . none
 Law axiom elems_cons_def . elems (x : sigma) == union (set (x), elems (sigma)) . none
 Law axiom len_nil_def . len (nil) == 0 . none

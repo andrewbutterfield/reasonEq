@@ -151,6 +151,7 @@ instance Print REQ.Abs.Item where
     REQ.Abs.DefPred dynvars -> prPrec i 0 (concatD [doc (showString "PredVars"), prt 0 dynvars, doc (showString ".")])
     REQ.Abs.DefStatic dynvars -> prPrec i 0 (concatD [doc (showString "StaticVars"), prt 0 dynvars, doc (showString ".")])
     REQ.Abs.DeclVar vclass dynvar varrole -> prPrec i 0 (concatD [doc (showString "DclVar"), prt 0 vclass, prt 0 dynvar, doc (showString "."), prt 0 varrole, doc (showString ".")])
+    REQ.Abs.DeclDFlt vclass dynvar typ -> prPrec i 0 (concatD [doc (showString "DclDflt"), prt 0 vclass, prt 0 dynvar, doc (showString "."), prt 0 typ, doc (showString ".")])
     REQ.Abs.DeclDLVar vclass dynvar dynvars -> prPrec i 0 (concatD [doc (showString "DclDLVar"), prt 0 vclass, prt 0 dynvar, doc (showString "."), prt 0 dynvars, doc (showString ".")])
     REQ.Abs.DeclASet vclass dynvar -> prPrec i 0 (concatD [doc (showString "DclASet"), prt 0 vclass, prt 0 dynvar, doc (showString ".")])
     REQ.Abs.Law lawtype dynvar trm scond -> prPrec i 0 (concatD [doc (showString "Law"), prt 0 lawtype, prt 0 dynvar, doc (showString "."), prt 0 trm, doc (showString "."), prt 0 scond])

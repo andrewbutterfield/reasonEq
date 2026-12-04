@@ -15,6 +15,7 @@
   Known 'ls {O} : ( P LE ) .
   Known ls' {O} : ( P LE ) .
   Known 'O$ = < 's,'ls >
+  Default sigma : star t
   Law <lawname> BEGIN
     axiom ,
     <predicate> ,
@@ -119,6 +120,7 @@ DefStatic. Item ::= "StaticVars" [DynVar] "." ;
       data VarMatchRole -- Variable Matching Role
         =  KT Term     -- Known Term   -- used in Proto.thr
         |  KV Type (Maybe Subable) -- Known Variable -- widely used
+        |  DT Type     -- Default Type 
         |  KG          -- Generic Variable -- used in Proto.thr
         |  KI Variable -- Instance Variable ! variable must be known as generic
                               -- used in Proto.thr
@@ -153,6 +155,7 @@ DefStatic. Item ::= "StaticVars" [DynVar] "." ;
 -}
 
 DeclVar.   Item ::= "DclVar" VClass DynVar "." VarRole "."    ;  -- KV
+DeclDFlt.  Item ::= "DclDflt" VClass DynVar "." Typ "."       ;  -- DT
 DeclDLVar. Item ::= "DclDLVar" VClass DynVar "." [DynVar] "." ;  -- DL
 DeclASet.  Item ::= "DclASet" VClass DynVar "."               ;  -- DAS
 Law.       Item ::= "Law" LawType DynVar "." Trm "." SCond  ;

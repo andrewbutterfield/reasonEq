@@ -35,7 +35,9 @@ Fixing bugs as we go.
 
 #### Bugs Found
 
-**Looks like `xpndSC` is potentially dangerous!**
+  - Command `gen Lists` produces `x : nil` rather than just `(x:nil)` when at toplevel, as the rhs of a `++`.
+
+  **Looks like `xpndSC` is potentially dangerous!**
 
   - Loading from `.utp` files results in incorrect types
 

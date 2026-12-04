@@ -25,14 +25,14 @@ module VarData (
 , vTName, vTable, lvTable, dvTable
 , vtList, stList, dtList, d2sList
 , newVarTable, newNamedVarTable
-, addKnownConst, addKnownVar, addKnownConstructor
+, addKnownConst, addKnownVar, addDefaultVar, addKnownConstructor
 , addGenericVar, addInstanceVar
 , addKnownLListVar, addKnownSListVar
 , addKnownVarList , addKnownVarSet
 , addAbstractVarList, addAbstractVarSet
 , mkKnownConst
 , mkKnownVar
-, mkConsVar, mkVarIntro, mkConsIntro
+, mkConsVar, mkVarIntro, mkDVarIntro, mkConsIntro
 , mkPredVar, mkPredIntro
 , mkAbsSetVar, mkAbsListVar
 , lookupLVarTs, lookupVarTable, lookupVarTables
@@ -99,6 +99,10 @@ can belong to one of the following categories as regards matching:
     and can only match itself.
     It also represents constructor identifiers,
     that are typed and have a substitutability indication.
+  \item[Default Type]
+    The variable is typically used as an abritrary one of a given type,
+    which should be used, 
+    only if type inference fails to produce some other more specific type.
   \item[Generic Variable]~\\
     This is a variable used to define some generic properties,
     via appropriate axioms.
@@ -370,6 +374,8 @@ this does not mean that we automatically induce its temporal counterparts.
 So adding $x:T$ (before) does not mean that we have also added $x':T$.
 This is in contrast to the treatment of list-variables,
 where such treatment always occurs.
+If there is a clash with a default variable, 
+the known-variable state takes precedence.
 \begin{code}
 addKnownVar (ObsVar _ (During _)) _ _
   =  fail "addKnownVar: not for During Variables."
@@ -385,6 +391,17 @@ addKnownConstructor :: MonadFail m
             => Variable -> Type -> Subable -> VarTable -> m VarTable
 addKnownConstructor var typ sbbl (VD (nm,vtable,stable,dtable))
   =  return $ VD (nm, M.insert var (KV typ $ Just sbbl) vtable,stable,dtable )
+\end{code}
+
+\subsection{Inserting Default Variables}
+
+\begin{code}
+addDefaultVar :: MonadFail m 
+              => Variable -> Type -> VarTable -> m VarTable
+\end{code}
+A default-typed variable must not already exist as a known variable.
+\begin{code}
+addDefaultVar var typ tbl = fail "addDefaultVar NYI"
 \end{code}
 
 \newpage
@@ -665,11 +682,17 @@ mkKnownConst v t = fromJust . addKnownConst v t
 mkKnownVar :: Variable -> Type -> VarTable -> VarTable
 mkKnownVar v t  = fromJust . addKnownVar v t
 
+mkDefaultVar :: Variable -> Type -> VarTable -> VarTable
+mkDefaultVar v t  = fromJust . addDefaultVar v t
+
 mkConsVar ::  Identifier -> Type -> Variable
 mkConsVar i t = Vbl i ObsV Static
 
 mkVarIntro :: Identifier -> Type -> VarTable -> VarTable
 mkVarIntro i t = mkKnownVar (mkConsVar i t) t
+
+mkDVarIntro :: Identifier -> Type -> VarTable -> VarTable
+mkDVarIntro i t = mkDefaultVar (mkConsVar i t) t
 
 mkConsIntro :: Identifier -> Type -> Subable -> VarTable -> VarTable
 mkConsIntro i t s = fromJust . addKnownConstructor (mkConsVar i t) t s

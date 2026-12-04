@@ -94,8 +94,9 @@ len_t t   = FunType (star t) int    -- t*->N
 \\ \len &:& \Seq t \fun \Nat
 \end{eqnarray*}
 \begin{code}
-i_nil   = jId "nil"   ; nilIntro   = mkVarIntro i_nil     seqt
+i_nil   = jId "nil"   ; nilIntro   = mkVarIntro i_nil    seqt
 i_cons  = jId "cons"  ; consIntro  = mkConsIntro i_cons  (cons_t  contt) True
+i_sigma = jId "sigma" ; sigmaIntro = mkDVarIntro i_sigma seqt
 i_hd    = jId "hd"    ; hdIntro    = mkConsIntro i_hd    (hd_t    contt) True
 i_tl    = jId "tl"    ; tlIntro    = mkConsIntro i_tl    (seqf_1  contt) True
 i_seq   = jId "seq"   
@@ -153,6 +154,7 @@ listKnown :: VarTable
 listKnown 
   = nilIntro $
     consIntro $
+    sigmaIntro $
     hdIntro $
     tlIntro $
     catIntro $

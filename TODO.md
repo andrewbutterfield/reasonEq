@@ -83,22 +83,28 @@ Most recent first...
 
     We add a new constructor `DT` to var-data, denoting a default type.
 
-    *in progress*  We have defined `DefaultType`.
+    *in progress - done*  
+    
+    We have defined `DefaultType`.
     
     We need to do a lot with `VarData` (use,save/restore,gen/load,...).
     Currently the file handling is ok.
 
     For typing, we ignore this information, 
     allowing the typing to determine what the most general type is.
-    
+
+    This requires that we can distinguish "regular" type variables from generated ones. We now use a tilde `~` followed by a natural number.
+
+    *in progress - todo*
+
     When `typeInference` returns (called in  `mkTypedAsn`) 
     we then check the inferred type: 
     if it is a type-var generated during type inferencing, 
     then we use the default.
     Otherwise we stick with the inferred type.
 
-    This requires that we can distinguish "regular" type variables from generated ones. We now use a tilde `~` followed by a natural number.
-
+    *original issue*
+    
     Current one solved by replacing `⟨x⟩` by `x : nil`. 
     The former is not properly defined.
     
@@ -111,7 +117,7 @@ Most recent first...
     The issue is that `σ` does not have a VarData entry, 
     and so it defaults to `VR (Id "sigma" 0,VP,WS)` 
     - a predicate variable of type Bool !
-
+**
     *looks like the law needs proper typing*
 
   - The `i` command shows long list of laws ending with `EQV`.

@@ -322,10 +322,27 @@ showFocusTypes :: LiveProof -> String
 showFocusTypes liveProof
   = let (tz,_)      =  focus liveProof
         goalt       =  getTZ tz
-    in shFocusType goalt
+    in shFocusType 0 goalt
 
-shFocusType :: Term -> String
-shFocusType term = ("focus-type not implemented for \n\t"++trTerm 0 term)
+repspc :: Int -> String
+repspc i = replicate i ' '
+
+shFocusType :: Int -> Term -> String
+-- shFocusType i (Val  typ k)
+shFocusType i (Var typ v) = repspc i ++ trVar v ++ ":" ++ trType typ
+shFocusType i (Cons typ sb n ts)
+  = repspc i ++ trId n ++ " :" ++ trType typ ++ "(" ++ "\n"
+    ++ unlines' (map (shFocusType i') ts)
+    ++ "\n" ++ repspc i' ++ ")"
+  where i' = i+2
+-- shFocusType i (Bnd  typ n vs tm)
+-- shFocusType i (Lam  typ n vl tm)
+-- shFocusType i (Cls      n    tm)
+-- shFocusType i (Sub  typ      tm s)
+-- shFocusType i (Iter typ sa na si ni lvs)
+-- shFocusType i (VTyp typ v)
+shFocusType i term 
+  = repspc i ++ "focus-type not implemented for \n\t" ++ trTerm 0 term
 \end{code}
 
 \newpage

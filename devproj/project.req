@@ -6,6 +6,33 @@ END THEORIES
 CURRTHEORY = Lists
 BEGIN LIVE-PROOFS
 BEGIN MAP LIVE-PROOFS
+("Lists","hd_cons_tl")
+BEGIN LIVE-PROOF
+TH-NAME: Lists
+CJ-NAME: hd_cons_tl
+CONJ = ASN (C (TG (Id "B" 0)) True (Id "eq" 0) [C T True (Id "cons" 0) [C (TG (Id "B" 0)) True (Id "hd" 0) [C T True (Id "cons" 0) [V T (VR (Id "x" 0,VO,WS)),V (TG (Id "B" 0)) (VR (Id "sigma" 0,VO,WS))]],C (TG (Id "B" 0)) True (Id "tl" 0) [C T True (Id "cons" 0) [V T (VR (Id "x" 0,VO,WS)),V (TG (Id "B" 0)) (VR (Id "sigma" 0,VO,WS))]]],C T True (Id "cons" 0) [V T (VR (Id "x" 0,VO,WS)),V (TG (Id "B" 0)) (VR (Id "sigma" 0,VO,WS))]],SCD [] (fromList []))
+SIDE = SCD [] (fromList [])
+STRAT red-All
+BEGIN PRFSET
+MM = 30
+MS = 10
+BD = False
+MO = SizeMatters
+TM = False
+TL = False
+TS = False
+FV = False
+END PRFSET
+BEGIN SEQZIP
+TERMZIP = (C (TG (Id "B" 0)) True (Id "hd" 0) [C T True (Id "cons" 0) [V T (VR (Id "x" 0,VO,WS)),V (TG (Id "B" 0)) (VR (Id "sigma" 0,VO,WS))]],[(1,Cons' T True (Id "cons" 0) [] [C (TG (Id "B" 0)) True (Id "tl" 0) [C T True (Id "cons" 0) [V T (VR (Id "x" 0,VO,WS)),V (TG (Id "B" 0)) (VR (Id "sigma" 0,VO,WS))]]]),(1,Cons' (TG (Id "B" 0)) True (Id "eq" 0) [] [C T True (Id "cons" 0) [V T (VR (Id "x" 0,VO,WS)),V (TG (Id "B" 0)) (VR (Id "sigma" 0,VO,WS))]])])
+BEGIN SEQUENT'
+SIDECOND = SCD [] (fromList [])
+LAWS' = CLaws' {hyp0 = Theory {thName = "H.hd_cons_tl", thDeps = [], known = VD ("",fromList [],fromList [],fromList []), laws = [], proofs = [], lwkinds = ClassifiedLaws {simps = [], folds = []}, conjs = []}, whichC = Lft, otherC = K (TG (Id "B" 0)) (VB True)}
+END SEQUENT'
+END SEQZIP
+BEGIN LIST STEPS
+END LIST STEPS
+END LIVE-PROOF
 END MAP LIVE-PROOFS
 END LIVE-PROOFS
 END REQSTATE

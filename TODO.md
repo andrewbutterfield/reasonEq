@@ -39,44 +39,6 @@ Fixing bugs as we go.
 
   **Looks like `xpndSC` is potentially dangerous!**
 
-  - Loading from `.utp` files results in incorrect types
-
-    For example, from `Lists` we get `σ : 𝔹` instead of `σ : *t`.
-
-    *proposed solution* 
-    run type-inference once it is installed, so we get all its dependencies.
-      
-    *We need a function that does type-inference for all laws and conjectures.*
-    This will be done in `MatchContext`.
-
-    Done for conjectures but not working. 
-    If we install `Lists` we get `τ`s everywhere, except at the top-level.
-    Problems seems to be typing failure inside `mkTypedAsn`.
-
-    *Forgot about `TypCmp` and `cSubType` !!!!*
- 
-  - Test code fails to compile because of type changes (t.b.d. later)
-
-  - Need to follow-through on consequences of having explicit `VSFalseP`
-
-    Fix this if/when we re-encounter the issue.
-    
-  - potential `scDischarge` bug.
-
-    When we processed `P⋔x$` discharging `x$⊆x$`, mode (D:C), it went off the rails and returns `P⊆{}` because here `V` is `x$` in `vspL`, while `V` is `P` in `vspG`. Now the `x$⊆x$` gets short-curcuited to `true`.
-    *When handling `A⋔B` we may need to also try `B⋔A`, or find a rigorous way to choose the correct version*
-    Fix this if/when we re-encounter the issue.
-
-  - need to enable `b` for the `ge` proof step (*not urgent*)
-
-Issues: `Laws.assocFlatten` loses information 
-about pre-flatten shape, so we cannot reverse that. 
-We should fix this, somehow. Similarly for `Laws.flattenImp`.
-
-#### Bugs Fixed
-
-Most recent first...
-
   - `Typing` bugs.
 
     **PLAN**
@@ -116,8 +78,31 @@ Most recent first...
 
     The issue is that `σ` does not have a VarData entry, 
     and so it defaults to `VR (Id "sigma" 0,VP,WS)` 
-    - a predicate variable of type Bool !
-**
+    -- a predicate variable of type Bool !
+ 
+  - Test code fails to compile because of type changes (t.b.d. later)
+
+  - Need to follow-through on consequences of having explicit `VSFalseP`
+
+    Fix this if/when we re-encounter the issue.
+    
+  - potential `scDischarge` bug.
+
+    When we processed `P⋔x$` discharging `x$⊆x$`, mode (D:C), it went off the rails and returns `P⊆{}` because here `V` is `x$` in `vspL`, while `V` is `P` in `vspG`. Now the `x$⊆x$` gets short-curcuited to `true`.
+    *When handling `A⋔B` we may need to also try `B⋔A`, or find a rigorous way to choose the correct version*
+    Fix this if/when we re-encounter the issue.
+
+  - need to enable `b` for the `ge` proof step (*not urgent*)
+
+Issues: `Laws.assocFlatten` loses information 
+about pre-flatten shape, so we cannot reverse that. 
+We should fix this, somehow. Similarly for `Laws.flattenImp`.
+
+#### Bugs Fixed
+
+Most recent first...
+
+
     *looks like the law needs proper typing*
 
   - The `i` command shows long list of laws ending with `EQV`.

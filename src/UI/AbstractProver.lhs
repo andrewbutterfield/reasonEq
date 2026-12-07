@@ -27,6 +27,7 @@ module UI.AbstractProver
 , nestSimpFocus -- prover
 , substituteFocus -- prover
 , tryFocusAgainst -- prover
+, showFocusTypes -- prover
 , tryAlphaEquiv -- prover
 , observeLawsInScope -- prover
 , observeTheoriesInScope -- prover
@@ -312,6 +313,19 @@ tryFocusAgainst lawnm parts liveProof
     in do let (asn',tvmap) = mkTypedAsn vts goalt scC
           let fits  =  cSubType tvmap
           tryLawByName asn' lawnm parts ctxts fits
+\end{code}
+
+Finally, sometimes we want to see what types are recorded for the focus
+and its sub-terms.
+\begin{code}
+showFocusTypes :: LiveProof -> String
+showFocusTypes liveProof
+  = let (tz,_)      =  focus liveProof
+        goalt       =  getTZ tz
+    in shFocusType goalt
+
+shFocusType :: Term -> String
+shFocusType term = ("focus-type not implemented for \n\t"++trTerm 0 term)
 \end{code}
 
 \newpage

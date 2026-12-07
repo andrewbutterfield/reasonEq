@@ -150,6 +150,7 @@ proofREPLConfig
             , cloneHypothesisDescr
             , equivaleStepsDescr
             , tryMatchDescr
+            , showTypesDescr -- dev mode!
             , tryAlphaDescr
             , showMatchesDescr -- dev mode!
             ])
@@ -545,6 +546,23 @@ tryMatch args state@( reqs, liveProof)
     parts = sort $ filter (>0) $ map read nums
     lawnm = filter (not . isSpace) $ unwords rest
     banner = "Match against '"++lawnm++"'"++show parts
+\end{code}
+
+Shows the current proof focus 
+as a pretty-printed term with every \h{Type} shown explicitly
+\begin{code}
+showTypesDescr = ( "sft"
+                , "show focus types"
+                , unlines
+                   [ "sft -- show focus types explicitly"
+                   ]
+                , showTypes)
+
+showTypes :: REPLCmd (REqState, LiveProof)
+showTypes _ state@( reqs, liveProof ) = do
+  putStrLn $ showFocusTypes liveProof
+  userPause
+  return state
 \end{code}
 
 \newpage

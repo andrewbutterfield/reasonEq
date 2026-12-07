@@ -327,11 +327,13 @@ showFocusTypes liveProof
 repspc :: Int -> String
 repspc i = replicate i ' '
 
+hastype = " :: "
+
 shFocusType :: Int -> Term -> String
 -- shFocusType i (Val  typ k)
-shFocusType i (Var typ v) = repspc i ++ trVar v ++ ":" ++ trType typ
+shFocusType i (Var typ v) = repspc i ++ trVar v ++ hastype ++ trType typ
 shFocusType i (Cons typ sb n ts)
-  = repspc i ++ trId n ++ " :" ++ trType typ ++ "(" ++ "\n"
+  = repspc i ++ trId n ++ hastype ++ trType typ ++ "(" ++ "\n"
     ++ unlines' (map (shFocusType i') ts)
     ++ "\n" ++ repspc i' ++ ")"
   where i' = i+2

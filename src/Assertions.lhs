@@ -691,6 +691,15 @@ normQVar vv v@(Vbl (Identifier nm _) cls whn)
 \newpage
 \section{Making a Typed Assertion}
 
+Typing an assertion uses type-information in the variable tables,
+and type-inferencing to generate a type for the term in that assertion.
+This is a two-phase process:
+the first phase does type-inferencing, 
+but ignores any information regarding default types in the tables.
+A second phase then uses default type information on those variables 
+whose inferred type is a type-variable generated 
+as part of the inferencing algorithm.
+
 \begin{code}
 mkTypedAsn :: [VarTable] -> Term -> SideCond -> (Assertion, CanonicalMap)
 mkTypedAsn vts term sc 

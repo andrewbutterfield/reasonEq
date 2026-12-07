@@ -59,6 +59,8 @@ Fixing bugs as we go.
 
     *in progress - todo*
 
+    Introducin a way to observe all the occurences of `Type` in a `Term`.
+
     When `typeInference` returns (called in  `mkTypedAsn`) 
     we then check the inferred type: 
     if it is a type-var generated during type inferencing, 

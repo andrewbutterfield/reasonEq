@@ -57,9 +57,12 @@ Fixing bugs as we go.
 
     This requires that we can distinguish "regular" type variables from generated ones. We now use a tilde `~` followed by a natural number.
 
+    `shFocusType` currently works for `Val`, `Var`, `Cons`.
+
     *in progress - todo*
 
-    Introducin a way to observe all the occurences of `Type` in a `Term`.
+    Introducing a way (`shFocusType`) 
+    to observe all the occurences of `Type` in a `Term`.
 
     When `typeInference` returns (called in  `mkTypedAsn`) 
     we then check the inferred type: 

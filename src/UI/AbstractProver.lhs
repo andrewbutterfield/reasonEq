@@ -330,8 +330,8 @@ repspc i = replicate i ' '
 hastype = " :: "
 
 shFocusType :: Int -> Term -> String
--- shFocusType i (Val  typ k)
-shFocusType i (Var typ v) = repspc i ++ trVar v ++ hastype ++ trType typ
+shFocusType i (Val  typ k) = repspc i ++ trValue k ++ hastype ++ trType typ
+shFocusType i (Var typ v)  = repspc i ++ trVar v ++ hastype ++ trType typ
 shFocusType i (Cons typ sb n ts)
   = repspc i ++ trId n ++ hastype ++ trType typ ++ "(" ++ "\n"
     ++ unlines' (map (shFocusType i') ts)

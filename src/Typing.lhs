@@ -401,6 +401,7 @@ addVarType vts (fis,env) (_,v@(Vbl n _ _))
   = case lookupVarTables vts v of
       KnownTerm trm ->  foldl (addVarType vts) (fis,env) (getTypedVars trm)           
       KnownVar typ _ -> (fis, M.insert n (Scheme [] typ) env)
+      -- we ignore DefaultType here - it is checked after type-inferencing
       -- generic or unknown
       _ -> let (fis',tv) = newTyVar fis 
            in (fis',M.insert n (Scheme [] tv) env)

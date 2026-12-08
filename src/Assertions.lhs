@@ -702,10 +702,15 @@ as part of the inferencing algorithm.
 
 \begin{code}
 mkTypedAsn :: [VarTable] -> Term -> SideCond -> (Assertion, CanonicalMap)
-mkTypedAsn vts term sc 
-  = case typeInference vts term of
-      But msgs                 ->  addTypeInfo sc ArbType term M.empty
-      Yes (typ',term',typsub)  ->  addTypeInfo sc typ' term' typsub
+mkTypedAsn vts term0 sc0 
+  = case typeInference vts term0 of
+      But msgs ->  addTypeInfo sc0 (typingerror "badTI") term0 M.empty
+      Yes (typ1,term1,typsub)  ->  
+        let (Assertion term2 sc1,tvmap) = addTypeInfo sc0 typ1 term1 typsub
+        in (mkAsn (chkTypDef vts term2) sc1,tvmap)
+  where
+    genTypeErr = '@' -- lower than A-Z,a-z
+    typingerror str = TypeVar $ jId (genTypeErr : str)
 
 addTypeInfo :: SideCond -> Type -> Term -> TypeSubst
             -> (Assertion, CanonicalMap)
@@ -713,4 +718,21 @@ addTypeInfo sc typ term typsub
   = let (tvstyps,tvmap) = typeVarEquivalence typsub
         asn = mkAsn term sc
     in (asn,tvmap) 
+
+chkTypDef :: [VarTable] -> Term -> Term
+chkTypDef vts (Var typ@(TypeVar tv) v)
+  | isGenTypeVar tv = jVar (chkDefault vts v typ) v
+-- chkTypDef vts (Cons typ sb n ts)
+-- chkTypDef vts (Bnd  typ n vs tm)
+-- chkTypDef vts (Lam  typ n vl tm)
+-- chkTypDef vts (Cls n tm)
+-- chkTypDef vts (Sub typ tm s)
+-- Val, Iter have no standard variables, VTyp overrides any default
+chkTypDef _ term = term
+
+chkDefault :: [VarTable] -> Variable -> Type -> Type
+chkDefault vts v gentypvar@(TypeVar genvar) 
+  = case lookupVarTables vts v of
+      DefaultType deftype  ->  deftype
+      _                    ->  gentypvar
 \end{code}

@@ -61,6 +61,12 @@ Fixing bugs as we go.
 
     *in progress - todo*
 
+    **NOT DONE** We don't use the canonical map (`tvmap`) 
+    to add in internal internal type annotations.
+
+    Also, we have `σ :: 𝔹` which is not a generated type variable.
+    We need to see what the canonical map has to say.
+
     Introducing a way (`shFocusType`) 
     to observe all the occurences of `Type` in a `Term`.
 
@@ -86,6 +92,9 @@ Fixing bugs as we go.
     -- a predicate variable of type Bool !
  
   - Test code fails to compile because of type changes (t.b.d. later)
+
+  - `mkAsn` does *not* check side-condition safety.
+    There is an implementation `scSafe` in `Assertions`.
 
   - Need to follow-through on consequences of having explicit `VSFalseP`
 

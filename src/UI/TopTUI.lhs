@@ -117,8 +117,9 @@ reqCommands isDev
 
 reqDevCommands
   = [ cmdBuiltin
+    , cmdTypeATheory
     ]
-    
+
 -- we don't use these features in the top-level REPL
 reqEndCondition _ = False
 reqEndTidy _ reqs = return reqs
@@ -876,4 +877,20 @@ buildIn (cmd:nm:_) reqs
           Nothing -> return reqs'
 
 buildIn _ reqs = doshow reqs "unrecognised 'b' option"
+\end{code}
+
+\subsection{Theory Typing}
+
+\begin{code}
+cmdTypeATheory :: REqCmdDescr
+cmdTypeATheory
+  = ( "ti"
+    , "type a theory"
+    , "longer help TBD"
+    , doThryTyping
+    )
+
+doThryTyping cmd reqs = do
+  (str,reqs') <- typeATheory reqs cmd
+  doshow reqs' str
 \end{code}

@@ -12,6 +12,7 @@ module Dev
 , devInstallBuiltin
 , devResetBuiltin
 , devUpdateBuiltin
+, typeATheory
 )
 where
 
@@ -201,4 +202,13 @@ devUpdateBuiltin reqs thnm force
             case updateTheory thnm thry0 force thrys of
               But msgs   ->  return ( Just $ unlines' msgs, reqs )
               Yes thrys' ->  return ( Nothing, changed reqs{theories=thrys'} )
+\end{code}
+
+
+\subsubsection{Typing A Theory}
+
+Runs type-inference over all the assertions in a theory.
+\begin{code}
+typeATheory :: REqState -> [String] -> IO (String,REqState)
+typeATheory reqs str = return ("typeATheory NYI",reqs)
 \end{code}

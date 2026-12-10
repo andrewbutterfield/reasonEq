@@ -65,6 +65,9 @@ Fixing bugs as we go.
     *in progress - todo*
 
     Need to to display the types in a theory for the `ti` command.
+
+    Right now, `ti` does not change types. We need to figure out how `tvmap`
+    can be used to actually overwrite `Type` components in terms.
     
     **NOT DONE** We don't use the canonical map (`tvmap`) 
     to add in internal internal type annotations.

@@ -103,17 +103,22 @@ reqQuit _ reqs
 
 reqHelpCmds = ["?","help"]
 
-reqCommands :: REqCommands
-reqCommands = [ cmdShow, cmdSet, cmdNew
-              , cmdNewProof, cmdRet2Proof
-              , cmdLoad, cmdGenerate
-              , cmdDump, cmdRestore
-              , cmdGenerateConj, cmdLoadConj
-              , cmdParseConj
-              , cmdAssume, cmdDemote
-              , cmdBuiltin
-              , cmdClassify ]
+reqCommands :: Bool -> REqCommands
+reqCommands isDev 
+  = [ cmdShow, cmdSet, cmdNew
+    , cmdNewProof, cmdRet2Proof
+    , cmdLoad, cmdGenerate
+    , cmdDump, cmdRestore
+    , cmdGenerateConj, cmdLoadConj
+    , cmdParseConj
+    , cmdAssume, cmdDemote
+    , cmdClassify 
+    ] ++ if isDev then reqDevCommands else []
 
+reqDevCommands
+  = [ cmdBuiltin
+    ]
+    
 -- we don't use these features in the top-level REPL
 reqEndCondition _ = False
 reqEndTidy _ reqs = return reqs
@@ -123,10 +128,10 @@ reqEndTidy _ reqs = return reqs
 
 The configuration:
 \begin{code}
-reqConfig
+reqConfig isDev
   = REPLC reqDisplay reqPrompt reqEOFreplacmement reqParser
           reqQuitCmds reqQuit reqHelpCmds
-          reqCommands
+          (reqCommands isDev)
           reqEndCondition reqEndTidy
 \end{code}
 
@@ -134,7 +139,7 @@ Running the REPL:
 \begin{code}
 tui :: REqState -> IO ()
 tui reqs0
-  = do runREPL reqWelcome reqConfig reqs0
+  = do runREPL reqWelcome (reqConfig (inDevMode reqs0)) reqs0
        return ()
 
 reqWelcome = unlines

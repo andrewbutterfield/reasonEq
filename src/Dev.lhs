@@ -29,6 +29,8 @@ import VarData
 import SideCond
 import Theories
 import ProofSettings
+import MatchContext
+import LiveProofs
 import REqState
 import StdSignature
 import Equivalence
@@ -210,5 +212,18 @@ devUpdateBuiltin reqs thnm force
 Runs type-inference over all the assertions in a theory.
 \begin{code}
 typeATheory :: REqState -> [String] -> IO (String,REqState)
-typeATheory reqs str = return ("typeATheory NYI",reqs)
+typeATheory reqs str = do
+  putStrLn "Typing current theory...."
+  currThry <- getCurrentTheory reqs
+  let thNm = thName currThry
+  let theDAG = theories reqs
+  let deps = getTheoryDeps' thNm theDAG
+  let typedThry = typeTheTheory thNm theDAG currThry
+  putStrLn "...typing done!"
+  if currThry == typedThry
+  then return ("No change to types in theory "++thNm,reqs)
+  else do putStrLn "Types changed !!!"
+          putStrLn "Should show the details here...."
+          let reqs' = theories__ (replaceTheory' typedThry) reqs
+          return ("Types changed",reqs')
 \end{code}

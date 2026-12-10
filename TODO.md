@@ -59,11 +59,13 @@ Fixing bugs as we go.
 
     `shFocusType` currently works for `Val`, `Var`, `Cons`.
 
+    We have `MatchContext.typeTheTheory`, currently unused.
+    Make it a top-level command (currently `ti` working on current theory).
+
     *in progress - todo*
 
-    We have `MatchContext.typeTheTheory`, currently unused.
-    Make it a top-level command (suggested `ti [theoryname]`).
-
+    Need to to display the types in a theory for the `ti` command.
+    
     **NOT DONE** We don't use the canonical map (`tvmap`) 
     to add in internal internal type annotations.
 

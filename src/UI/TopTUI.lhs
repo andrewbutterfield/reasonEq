@@ -702,10 +702,11 @@ doAssumption args reqs
    msg = "Assumed " ++ which
 \end{code}
 
-
-doshow reqs' 
-                 ( (showTheoryLong (trTerm 0, trSideCond) thry')
-                   ++ "Current Theory now '" ++ nm ++ "'" )
+Not sure what this snippet was about:
+\begin{verbatim}
+doshow reqs' ( showTheoryLong (trTerm 0, trSideCond) thry'
+               ++ "Current Theory now '" ++ nm ++ "'"      )
+\end{verbatim}
 
 Reverting proven or assumed laws back to conjectures.
 \begin{code}
@@ -742,7 +743,8 @@ cmdNewProof
   = ( "N"
     , "new proof"
     , unlines
-       [ "N - start new proof for a conjecture in current theory"       , "i : conjecture number"
+       [ "N - start new proof for a conjecture in current theory"       
+       , "  - launches conjecture selection dialogue"
        ]
     , doNewProof )
 

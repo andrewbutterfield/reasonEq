@@ -27,7 +27,6 @@ module UI.AbstractProver
 , nestSimpFocus -- prover
 , substituteFocus -- prover
 , tryFocusAgainst -- prover
-, showFocusTypes -- prover
 , tryAlphaEquiv -- prover
 , observeLawsInScope -- prover
 , observeTheoriesInScope -- prover
@@ -315,37 +314,7 @@ tryFocusAgainst lawnm parts liveProof
           tryLawByName asn' lawnm parts ctxts fits
 \end{code}
 
-Finally, sometimes we want to see what types are recorded for the focus
-and its sub-terms.
-\begin{code}
-showFocusTypes :: LiveProof -> String
-showFocusTypes liveProof
-  = let (tz,_)      =  focus liveProof
-        goalt       =  getTZ tz
-    in shFocusType 0 goalt
 
-repspc :: Int -> String
-repspc i = replicate i ' '
-
-hastype = " :: "
-
-shFocusType :: Int -> Term -> String
-shFocusType i (Val  typ k) = repspc i ++ trValue k ++ hastype ++ trType typ
-shFocusType i (Var typ v)  = repspc i ++ trVar v ++ hastype ++ trType typ
-shFocusType i (Cons typ sb n ts)
-  = repspc i ++ trId n ++ hastype ++ trType typ ++ "(" ++ "\n"
-    ++ unlines' (map (shFocusType i') ts)
-    ++ "\n" ++ repspc i' ++ ")"
-  where i' = i+2
--- shFocusType i (Bnd  typ n vs tm)
--- shFocusType i (Lam  typ n vl tm)
--- shFocusType i (Cls      n    tm)
--- shFocusType i (Sub  typ      tm s)
--- shFocusType i (Iter typ sa na si ni lvs)
--- shFocusType i (VTyp typ v)
-shFocusType i term 
-  = repspc i ++ "focus-type not implemented for \n\t" ++ trTerm 0 term
-\end{code}
 
 \newpage
 \subsection{Apply Match to Focus}

@@ -61,6 +61,9 @@ Fixing bugs as we go.
 
     *in progress - todo*
 
+    We have `MatchContext.typeTheTheory`, currently unused.
+    Make it a top-level command (suggested `ti [theoryname]`).
+
     **NOT DONE** We don't use the canonical map (`tvmap`) 
     to add in internal internal type annotations.
 

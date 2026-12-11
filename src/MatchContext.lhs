@@ -149,8 +149,12 @@ typeTheTheory pNm thDAG theory
       depthrys = getTheoryDeps' pNm thDAG 
       mctxts = buildMatchContext depthrys
       vts = getVarTables mctxts
+      typedlaws = mapfst (appsnd (tinfer vts)) $ laws theory
       typedconj = mapsnd (tinfer vts) $ conjs theory
-    in conjs_ typedconj theory
+    in conjs_ typedconj $ 
+       laws_ typedlaws $
+       theory
 
+tinfer :: [VarTable] -> Assertion -> Assertion
 tinfer vts (Assertion tm sc) = fst $ mkTypedAsn vts tm sc 
 \end{code}

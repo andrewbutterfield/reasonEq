@@ -10,6 +10,7 @@ module Control (
 , fcombine
 , andf, orf
 , addIfWanted
+, appfst, appsnd
 , mapfst, mapsnd, mappair, mapboth
 , smapfst, smapsnd, smappair, smapboth
 , mapaccum
@@ -73,12 +74,20 @@ addIfWanted opf wanted currf extraf
  | otherwise  =  currf
 \end{code}
 
+
+\section{Pair modification}
+
+\begin{code}
+appfst :: (a->c) -> (a,b) -> (c,b)
+appfst f (x,y) = (f x,y)
+
+appsnd :: (b->c) -> (a,b) -> (a,c)
+appsnd f (x,y) = (x,f y)
+\end{code}
+
 \section{List Controls}
 
 \subsection{Mapping Pairs}
-
-
-
 \begin{code}
 mapfst :: (a -> c) -> [(a,b)] -> [(c,b)]
 mapfst f1 [] = []
@@ -99,7 +108,6 @@ mapboth f ((x,y):xys) = (f x, f y) : mapboth f xys
 
 \subsubsection{Mapping Sets}
 
-
 \begin{code}
 smapfst :: (Ord a, Ord b, Ord c) => (a -> c) -> Set (a,b) -> Set (c,b)
 smapfst f1 xys = S.fromList $ mapfst f1 $ S.toList xys
@@ -114,7 +122,6 @@ smappair f1 f2 xys = S.fromList $ mappair f1 f2 $ S.toList xys
 smapboth :: (Ord a, Ord b) => (a->b) -> Set (a,a) -> Set (b,b)
 smapboth f xys = S.fromList $ mapboth f $ S.toList xys
 \end{code}
-
 
 \subsection{Mapping an Accumulator}
 

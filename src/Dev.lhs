@@ -19,6 +19,7 @@ where
 import qualified Data.Map as M
 import Data.Maybe
 import Data.List
+import Control.Monad
 
 import YesBut
 import Utilities
@@ -27,6 +28,7 @@ import Variables
 import AST
 import VarData
 import SideCond
+import Assertions
 import Theories
 import ProofSettings
 import MatchContext
@@ -220,10 +222,28 @@ typeATheory reqs str = do
   let deps = getTheoryDeps' thNm theDAG
   let typedThry = typeTheTheory thNm theDAG currThry
   putStrLn "...typing done!"
+  showTheoryTypes typedThry
   if currThry == typedThry
   then return ("No change to types in theory "++thNm,reqs)
   else do putStrLn "Types changed !!!"
-          putStrLn "Should show the details here...."
+          -- showTheoryTypes typedThry
           let reqs' = theories__ (replaceTheory' typedThry) reqs
           return ("Types changed",reqs')
+\end{code}
+
+\begin{code}
+showTheoryTypes thry = do
+  putStrLn "=========\nLAW TYPES"
+  sequence_ (map showLawTypes (laws thry))
+  putStrLn "================\nCONJECTURE TYPES"
+  sequence_ (map showConjTypes (conjs thry))
+
+showConjTypes :: NmdAssertion -> IO ()
+showConjTypes (nm,Assertion tm _) = do
+  putStrLn ('\n':nm++" :")
+  putStrLn $ shFocusType 4 tm
+
+
+showLawTypes :: Law -> IO ()
+showLawTypes (nmdassn,_) =  showConjTypes nmdassn
 \end{code}

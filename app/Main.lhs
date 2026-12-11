@@ -124,14 +124,17 @@ helpinfo
 We shall define a record to record flag data,
 and a corresponding parser:
 \begin{code}
-data CMDFlags = CMDFlags { usegui  :: Bool
-                         , restore :: Bool
-                         , wspath :: Maybe FilePath
-                         , dev     :: Bool}
+data CMDFlags 
+  = CMDFlags { 
+      usegui  :: Bool
+    , restore :: Bool
+    , wspath  :: Maybe FilePath
+    , dev     :: Bool }
+  deriving Show
 
 defFlags = CMDFlags { usegui  = False
                     , restore = False
-                    , wspath = Nothing
+                    , wspath  = Nothing
                     , dev     = False }
 
 parseArgs :: [[Char]] -> CMDFlags
@@ -143,13 +146,13 @@ parseArgs args = parse defFlags args where
            | isValid fp  =  Just fp
            | otherwise   =  Nothing
   parse flags (f:ss)
-   | f == guiFlag      =  parse flags{ usegui  = True  }   ss
-   | f == restoreFlag  =  parse flags{ restore = True }   ss
-   | f == replFlag     =  parse flags{ usegui  = False }   ss
-   | f == userFlag     =  parse flags{ dev     = False }   ss
-   | f == devFlag      =  parse flags{ dev     = True  }   ss
+   | f == guiFlag      =  parse flags{ usegui  = True  } ss
+   | f == restoreFlag  =  parse flags{ restore = True  } ss
+   | f == replFlag     =  parse flags{ usegui  = False } ss
+   | f == userFlag     =  parse flags{ dev     = False } ss
+   | f == devFlag      =  parse flags{ dev     = True  } ss
    -- ignore anything else
-   | otherwise         =  parse flags                     ss
+   | otherwise         =  parse flags                    ss
 \end{code}
 
 \begin{code}
@@ -168,6 +171,7 @@ info args runargs
 runargs args
   = do let flags = parseArgs args
        reqs0 <- initState flags
+       putStrLn $ show flags
        if usegui flags
        then do putStrLn "starting GUI..."
                gui reqs0

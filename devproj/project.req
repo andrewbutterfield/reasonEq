@@ -24,7 +24,7 @@ TS = False
 FV = False
 END PRFSET
 BEGIN SEQZIP
-TERMZIP = (C (TG (Id "B" 0)) True (Id "hd" 0) [C T True (Id "cons" 0) [V T (VR (Id "x" 0,VO,WS)),V (TG (Id "B" 0)) (VR (Id "sigma" 0,VO,WS))]],[(1,Cons' T True (Id "cons" 0) [] [C (TG (Id "B" 0)) True (Id "tl" 0) [C T True (Id "cons" 0) [V T (VR (Id "x" 0,VO,WS)),V (TG (Id "B" 0)) (VR (Id "sigma" 0,VO,WS))]]]),(1,Cons' (TG (Id "B" 0)) True (Id "eq" 0) [] [C T True (Id "cons" 0) [V T (VR (Id "x" 0,VO,WS)),V (TG (Id "B" 0)) (VR (Id "sigma" 0,VO,WS))]])])
+TERMZIP = (C (TG (Id "B" 0)) True (Id "eq" 0) [C T True (Id "cons" 0) [C (TG (Id "B" 0)) True (Id "hd" 0) [C T True (Id "cons" 0) [V T (VR (Id "x" 0,VO,WS)),V (TG (Id "B" 0)) (VR (Id "sigma" 0,VO,WS))]],C (TG (Id "B" 0)) True (Id "tl" 0) [C T True (Id "cons" 0) [V T (VR (Id "x" 0,VO,WS)),V (TG (Id "B" 0)) (VR (Id "sigma" 0,VO,WS))]]],C T True (Id "cons" 0) [V T (VR (Id "x" 0,VO,WS)),V (TG (Id "B" 0)) (VR (Id "sigma" 0,VO,WS))]],[])
 BEGIN SEQUENT'
 SIDECOND = SCD [] (fromList [])
 LAWS' = CLaws' {hyp0 = Theory {thName = "H.hd_cons_tl", thDeps = [], known = VD ("",fromList [],fromList [],fromList []), laws = [], proofs = [], lwkinds = ClassifiedLaws {simps = [], folds = []}, conjs = []}, whichC = Lft, otherC = K (TG (Id "B" 0)) (VB True)}

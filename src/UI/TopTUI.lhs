@@ -113,11 +113,11 @@ reqCommands isDev
     , cmdParseConj
     , cmdAssume, cmdDemote
     , cmdClassify 
+    , cmdTypeATheory
     ] ++ if isDev then reqDevCommands else []
 
 reqDevCommands
   = [ cmdBuiltin
-    , cmdTypeATheory
     ]
 
 -- we don't use these features in the top-level REPL

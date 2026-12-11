@@ -35,6 +35,16 @@ Fixing bugs as we go.
 
 #### Bugs Found
 
+
+  - Invoking `req -d -r` results in loading dev theories, 
+  but `inDevMode` somehow ends up being false. 
+  Had to move `ti` command to "userspace" as a temporary workaround.
+  
+  **Really not sure what has happened here!!!!**
+
+  *Need to trace everything that can influence `inDevMode`.
+
+
   - Command `gen Lists` produces `x : nil` rather than just `(x:nil)` when at toplevel, as the rhs of a `++`.
 
   **Looks like `xpndSC` is potentially dangerous!**
@@ -68,6 +78,8 @@ Fixing bugs as we go.
 
     Right now, `ti` does not change types. We need to figure out how `tvmap`
     can be used to actually overwrite `Type` components in terms.
+
+
     
     **NOT DONE** We don't use the canonical map (`tvmap`) 
     to add in internal internal type annotations.

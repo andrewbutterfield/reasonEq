@@ -707,7 +707,7 @@ mkTypedAsn vts term0 sc0
       But msgs ->  addTypeInfo sc0 (typingerror "badTI") term0 M.empty
       Yes (typ1,term1,typsub)  ->  
         let (Assertion term2 sc1,tvmap) = addTypeInfo sc0 typ1 term1 typsub
-        in (mkAsn (chkTypDef vts tvmap term2) sc1,tvmap)
+        in (mkAsn (chkTermTypDefs vts tvmap term2) sc1,tvmap)
   where
     genTypeErr = '@' -- lower than A-Z,a-z
     typingerror str = TypeVar $ jId (genTypeErr : str)
@@ -719,23 +719,28 @@ addTypeInfo sc typ term typsub
         asn = mkAsn term sc
     in (asn,tvmap) 
 
-chkTypDef :: [VarTable] -> CanonicalMap -> Term -> Term
-chkTypDef vts tvmap term@(Var typ@(TypeVar tv) v)
-  = case M.lookup tv tvmap of
-      Just canon | isGenTypeVar canon ->  jVar (chkDefault vts v typ) v
-      _                            ->  term
+chkTermTypDefs :: [VarTable] -> CanonicalMap -> Term -> Term
 
--- chkTypDef vts (Cons typ sb n ts)
--- chkTypDef vts (Bnd  typ n vs tm)
--- chkTypDef vts (Lam  typ n vl tm)
--- chkTypDef vts (Cls n tm)
--- chkTypDef vts (Sub typ tm s)
+chkTermTypDefs vts tvmap term@(Var typ@(TypeVar tv) v)
+  = case M.lookup (pdbn "cTTD-Var.tv" tv) (pdbn "cTTD.tvmap" tvmap) of
+      Just canon | isGenTypeVar (pdbn "cTTD.canon" canon) ->  jVar (pdbn "cTTD.chkDefault" $ chkDefault vts v typ) v
+      _                               ->  term
+
+chkTermTypDefs vts tvmap t@(Cons typ sb n ts)
+  = Cons typ sb n $ map (chkTermTypDefs vts tvmap) ts
+
+-- chkTermTypDefs vts (Bnd  typ n vs tm)
+-- chkTermTypDefs vts (Lam  typ n vl tm)
+-- chkTermTypDefs vts (Cls n tm)
+-- chkTermTypDefs vts (Sub typ tm s)
 -- Val, Iter have no standard variables, VTyp overrides any default
-chkTypDef _ _ term = term
+chkTermTypDefs _ _ term = term
+
 
 chkDefault :: [VarTable] -> Variable -> Type -> Type
 chkDefault vts v gentypvar@(TypeVar genvar) 
   = case lookupVarTables vts v of
       DefaultType deftype  ->  deftype
       _                    ->  gentypvar
+chkDefault vts v t  = t
 \end{code}

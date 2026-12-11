@@ -1,127 +1,22 @@
-@mF.goalt:
-C
-T
-True
-(Id "cat" 0)
-[ C
-  ( TC
-    (Id "star" 0)
-    [ TV
-      (Id "t" 0) ] )
-  True
-  (Id "rev" 0)
-  [ V (TC (Id "star" 0) [TV (Id "t" 0)]) (VR (Id "sigma" 0, VO, WS)) ]
-, C
-  ( TV
-    (Id "t" 0) )
-  True
-  (Id "seq" 0)
-  [ V (TV (Id "t" 0)) (VR (Id "x" 0, VO, WS)) ] ]
-@mF.vts:
-[ VD
-  ( "Lists"
-  , { (VR (Id "cat" 0, VO, WS), KV (TF (TC (Id "star" 0) [TV (Id "t" 0)]) (TF (TC (Id "star" 0) [TV (Id "t" 0)]) (TC (Id "star" 0) [TV (Id "t" 0)]))) (Just True))
-    , (VR (Id "cons" 0, VO, WS), KV (TF (TV (Id "t" 0)) (TF (TC (Id "star" 0) [TV (Id "t" 0)]) (TC (Id "star" 0) [TV (Id "t" 0)]))) (Just True))
-    , (VR (Id "elems" 0, VO, WS), KV (TF (TC (Id "star" 0) [TV (Id "t" 0)]) (TC (Id "P" 0) [TV (Id "t" 0)])) (Just True))
-    , (VR (Id "hd" 0, VO, WS), KV (TF (TC (Id "star" 0) [TV (Id "t" 0)]) (TV (Id "t" 0))) (Just True))
-    , (VR (Id "len" 0, VO, WS), KV (TF (TC (Id "star" 0) [TV (Id "t" 0)]) (TG (Id "Z" 0))) (Just True))
-    , (VR (Id "nil" 0, VO, WS), KV (TC (Id "star" 0) [TV (Id "t" 0)]) Nothing)
-    , (VR (Id "pfx" 0, VO, WS), KV (TF (TC (Id "star" 0) [TV (Id "t" 0)]) (TF (TC (Id "star" 0) [TV (Id "t" 0)]) (TG (Id "B" 0)))) (Just True))
-    , (VR (Id "rev" 0, VO, WS), KV (TF (TC (Id "star" 0) [TV (Id "t" 0)]) (TC (Id "star" 0) [TV (Id "t" 0)])) (Just True))
-    , (VR (Id "tl" 0, VO, WS), KV (TF (TC (Id "star" 0) [TV (Id "t" 0)]) (TC (Id "star" 0) [TV (Id "t" 0)])) (Just True)) }
-  , {}
-  , {} )
-, VD
-  ( "Sets"
-  , { (VR (Id "card" 0, VO, WS), KV (TF (TC (Id "P" 0) [TV (Id "t" 0)]) (TG (Id "Z" 0))) (Just True))
-    , (VR (Id "emptyset" 0, VO, WS), KV (TC (Id "P" 0) [TV (Id "t" 0)]) Nothing)
-    , (VR (Id "intsct" 0, VO, WS), KV (TF (TC (Id "P" 0) [TV (Id "t" 0)]) (TF (TC (Id "P" 0) [TV (Id "t" 0)]) (TC (Id "P" 0) [TV (Id "t" 0)]))) (Just True))
-    , (VR (Id "mbr" 0, VO, WS), KV (TF (TV (Id "t" 0)) (TF (TC (Id "P" 0) [TV (Id "t" 0)]) (TG (Id "B" 0)))) (Just True))
-    , (VR (Id "sdiff" 0, VO, WS), KV (TF (TC (Id "P" 0) [TV (Id "t" 0)]) (TF (TC (Id "P" 0) [TV (Id "t" 0)]) (TC (Id "P" 0) [TV (Id "t" 0)]))) (Just True))
-    , (VR (Id "subseteq" 0, VO, WS), KV (TF (TC (Id "P" 0) [TV (Id "t" 0)]) (TF (TC (Id "P" 0) [TV (Id "t" 0)]) (TG (Id "B" 0)))) (Just True))
-    , (VR (Id "union" 0, VO, WS), KV (TF (TC (Id "P" 0) [TV (Id "t" 0)]) (TF (TC (Id "P" 0) [TV (Id "t" 0)]) (TC (Id "P" 0) [TV (Id "t" 0)]))) (Just True)) }
-  , {}
-  , {} )
-, VD
-  ( "Arith"
-  , { (VR (Id "add" 0, VO, WS), KV (TF (TG (Id "Z" 0)) (TF (TG (Id "Z" 0)) (TG (Id "Z" 0)))) (Just True))
-    , (VR (Id "idiv" 0, VO, WS), KV (TF (TG (Id "Z" 0)) (TF (TG (Id "Z" 0)) (TG (Id "Z" 0)))) (Just True))
-    , (VR (Id "imod" 0, VO, WS), KV (TF (TG (Id "Z" 0)) (TF (TG (Id "Z" 0)) (TG (Id "Z" 0)))) (Just True))
-    , (VR (Id "mul" 0, VO, WS), KV (TF (TG (Id "Z" 0)) (TF (TG (Id "Z" 0)) (TG (Id "Z" 0)))) (Just True))
-    , (VR (Id "neg" 0, VO, WS), KV (TF (TG (Id "Z" 0)) (TG (Id "Z" 0))) (Just True))
-    , (VR (Id "sub" 0, VO, WS), KV (TF (TG (Id "Z" 0)) (TF (TG (Id "Z" 0)) (TG (Id "Z" 0)))) (Just True)) }
-  , {}
-  , {} )
-, VD
-  ( "Forall"
-  , {}
-  , {}
-  , {} )
-, VD
-  ( "Equal"
-  , { (VR (Id "eq" 0, VO, WS), KV (TF (TV (Id "t" 0)) (TF (TV (Id "t" 0)) (TG (Id "B" 0)))) (Just True)) }
-  , {}
-  , {} )
-, VD
-  ( "Impl"
-  , { (VR (Id "imp" 0, VO, WS), KV (TF (TG (Id "B" 0)) (TF (TG (Id "B" 0)) (TG (Id "B" 0)))) (Just True)) }
-  , {}
-  , {} )
-, VD
-  ( "AOI"
-  , {}
-  , {}
-  , {} )
-, VD
-  ( "And"
-  , { (VR (Id "and" 0, VO, WS), KV (TF (TG (Id "B" 0)) (TF (TG (Id "B" 0)) (TG (Id "B" 0)))) (Just True)) }
-  , {}
-  , {} )
-, VD
-  ( "Or"
-  , { (VR (Id "or" 0, VO, WS), KV (TF (TG (Id "B" 0)) (TF (TG (Id "B" 0)) (TG (Id "B" 0)))) (Just True)) }
-  , {}
-  , {} )
-, VD
-  ( "Not"
-  , { (VR (Id "not" 0, VO, WS), KV (TF (TG (Id "B" 0)) (TG (Id "B" 0))) (Just True)) }
-  , {}
-  , {} )
-, VD
-  ( "EQV"
-  , { (VR (Id "eqv" 0, VO, WS), KV (TF (TG (Id "B" 0)) (TF (TG (Id "B" 0)) (TG (Id "B" 0)))) (Just True)) }
-  , {}
-  , {} ) ]
-@aTI.asn:
-ASN
-( C
-  ( TC
-    (Id "star" 0)
-    [ TV
-      (Id "t" 0) ] )
-  True
-  (Id "cat" 0)
-  [ C
-    ( TC
-      (Id "star" 0)
-      [ TV
-        (Id "t" 0) ] )
-    True
-    (Id "rev" 0)
-    [ V (TC (Id "star" 0) [TV (Id "t" 0)]) (VR (Id "sigma" 0, VO, WS)) ]
-  , C
-    ( TV
-      (Id "t" 0) )
-    True
-    (Id "seq" 0)
-    [ V (TV (Id "t" 0)) (VR (Id "x" 0, VO, WS)) ] ]
-, SCD
-  []
-  ( {} ) )
-@aTI.tvmap:
-{ (Id "A1" 0, Id "A1" 0)       {A1} |-> A1
-, (Id "A3" 0, Id "A3" 0)       {A3,A4,A6,A7} |-> A3
-, (Id "A4" 0, Id "A3" 0)
-, (Id "A5" 0, Id "A5" 0)       {A5} |-> A5
-, (Id "A6" 0, Id "A3" 0)
-, (Id "A7" 0, Id "A3" 0) }
+@cTTD-Var.tv:
+Id "t" 0
+@cTTD.tvmap:
+{ (Id "t" 0, Id "t" 0)
+, (Id "~1" 0, Id "t" 0)
+, (Id "~2" 0, Id "~2" 0)
+, (Id "~3" 0, Id "~3" 0)
+, (Id "~4" 0, Id "~4" 0)
+, (Id "~5" 0, Id "t" 0)
+, (Id "~6" 0, Id "~2" 0)
+, (Id "~7" 0, Id "~7" 0) }
+@cTTD-Var.tv:
+Id "t" 0
+@cTTD.tvmap:
+{ (Id "t" 0, Id "t" 0)
+, (Id "~1" 0, Id "t" 0)
+, (Id "~2" 0, Id "~2" 0)
+, (Id "~3" 0, Id "~3" 0)
+, (Id "~4" 0, Id "~4" 0)
+, (Id "~5" 0, Id "t" 0)
+, (Id "~6" 0, Id "~2" 0)
+, (Id "~7" 0, Id "~7" 0) }

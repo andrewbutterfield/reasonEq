@@ -8,8 +8,7 @@ LICENSE: BSD3, see file LICENSE at reasonEq root
 \end{verbatim}
 \begin{code}
 module UI.AbstractProver
-( REqState
-, abandonProof -- prover
+( abandonProof -- prover
 , updateProof -- prover 
 , completeProof -- prover
 , moveFocusDown -- prover
@@ -23,6 +22,7 @@ module UI.AbstractProver
 , matchFocusAgainst -- prover
 , applyMatchToFocus1 -- prover
 , applyMatchToFocus2 -- prover
+, applyTypeInference -- prover
 , applySAT -- prover
 , nestSimpFocus -- prover
 , substituteFocus -- prover
@@ -366,7 +366,6 @@ applyMatchToFocus1 i liveProof
                , listVarsOf lstFloating, replGVars )
 \end{code}
 
-\newpage
 
 We take the chosen new match pairs,
 integrate them into the match,
@@ -383,12 +382,29 @@ applyMatchToFocus2 mtch svtms lvvls liveProof
   = applyLawMatch mtch svtms lvvls liveProof
 \end{code}
 
+\newpage
+\subsection{Apply Type-Inference to Current Goal}
+
+\begin{code}
+applyTypeInference :: MonadFail mf => LiveProof -> mf LiveProof
+applyTypeInference liveproof = do
+  let fp = focusPath liveproof
+  let (tz,seq) = focus liveproof
+  let trm = exitTZ tz
+  let sc = conjSC liveproof
+  let vts = getVarTables $ mtchCtxts liveproof
+  let (Assertion ttrm _,_) = mkTypedAsn vts trm sc
+  let (ok,tz') = followTZ fp $ mkTZ ttrm
+  if ok
+  then return $ focus_ (tz',seq) liveproof
+  else fail "zipper problem!"
+\end{code}
 
 \newpage
 \subsection{Apply SAT Solver to Focus}
 
 \begin{code}
-applySAT :: MonadFail m => LiveProof -> m LiveProof
+applySAT :: MonadFail mf => LiveProof -> mf LiveProof
 applySAT liveproof 
   = do  let (tz, seq) = focus liveproof
         let goalt = getTZ tz

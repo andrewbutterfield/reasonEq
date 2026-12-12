@@ -45,7 +45,7 @@ over the term datatype.
 \subsection{Theory}
 
 Our term datatype (\h{AST.term})
-is an algebraic datatype over type-variables $t$ :
+is an algebraic datatype over term-variables $t$ :
 \begin{eqnarray*}
    t &::=& Val_k~n
       ~|~  Iter_k~i~i~lv
@@ -208,12 +208,12 @@ No change if any number fails to produce a descent step.
 followTZ :: [Int] -> TermZip -> ( Bool -- true if descent occurred.
                                 , TermZip )
 followTZ path tz0
-  = follow tz0 False path -- boolean set true once a down step is done
+  = follow tz0 path -- boolean set false if a down step fails
   where
-    follow tz stepped [] = if stepped then (True,tz) else (False,tz0)
-    follow tz stepped (n:ns)
+    follow tz [] = (True,tz)
+    follow tz (n:ns)
       = let (ok,tz') = downTZ n tz in
-        if ok then follow tz' True ns else (False,tz0)
+        if ok then follow tz' ns else (False,tz0)
 \end{code}
 
 Sometimes we just want to attempt a follow, 

@@ -131,6 +131,7 @@ proofREPLConfig
             , goBackDescr
             , matchLawDescr
             , applyMatchDescr
+            , typeCurrentGoal
             -- , testDescr
             -- , normQuantDescr
             , simpNestDescr
@@ -565,7 +566,34 @@ showTypes _ state@( reqs, liveProof ) = do
   return state
 \end{code}
 
+
 \newpage
+
+\section{Analysis}
+
+\subsection{Perform Type-Inferencing}
+
+\begin{code}
+typeCurrentGoal = ( "ti"
+                  , "type-infer goal"
+                  , unlines
+                      [ "ti. -- run type-inference on goal" ]
+                  , typeGoal )
+
+typeGoal :: REPLCmd (REqState, LiveProof)
+typeGoal _ state@( reqs, liveProof) = do
+  case applyTypeInference liveProof of
+    Yes liveProof' -> do 
+      putStrLn "goal typing done"
+      putStrLn $ shFocusType 4 $ exitTZ $ fst $ focus liveProof'
+      userPause
+      return ( reqs, liveProof' )
+    But msgs -> do
+      putStrLn $ unlines'  ("goal typing failed" : msgs)
+      userPause
+      return state
+\end{code}
+
 \subsection{Checking Alpha-equivalence}
 
 
@@ -574,7 +602,7 @@ Test $\alpha$-equivalence of both sides of the sequent
 tryAlphaDescr = ( "ta"
                 , "test LHS/RHS alpha-equivalence"
                 , unlines
-                   [ "ta     -- test LHS/RHS alphaequiv"
+                   [ "ta     -- test LHS/RHS alpha-equiv"
                    ]
                 , tryAlpha)
 

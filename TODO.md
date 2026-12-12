@@ -39,6 +39,8 @@ Fixing bugs as we go.
   - Invoking `req -d -r` results in loading dev theories, 
   but `inDevMode` somehow ends up being false. 
   Had to move `ti` command to "userspace" as a temporary workaround.
+
+  Added `ti` in proofs - whole goal. Perhap tweak to just do focus?
   
   **Really not sure what has happened here!!!!**
 

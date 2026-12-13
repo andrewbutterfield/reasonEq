@@ -582,16 +582,11 @@ typeCurrentGoal = ( "ti"
 
 typeGoal :: REPLCmd (REqState, LiveProof)
 typeGoal _ state@( reqs, liveProof) = do
-  case applyTypeInference liveProof of
-    Yes liveProof' -> do 
-      putStrLn "goal typing done"
-      putStrLn $ shFocusType 4 $ exitTZ $ fst $ focus liveProof'
-      userPause
-      return ( reqs, liveProof' )
-    But msgs -> do
-      putStrLn $ unlines'  ("goal typing failed" : msgs)
-      userPause
-      return state
+  let liveProof' = applyTypeInference liveProof
+  putStrLn "goal typing done"
+  putStrLn $ shFocusType 4 $ fst $ fst $ focus liveProof'
+  userPause
+  return ( reqs, liveProof' )
 \end{code}
 
 \subsection{Checking Alpha-equivalence}

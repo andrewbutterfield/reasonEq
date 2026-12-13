@@ -40,7 +40,7 @@ Fixing bugs as we go.
   but `inDevMode` somehow ends up being false. 
   Had to move `ti` command to "userspace" as a temporary workaround.
 
-  Added `ti` in proofs - whole goal. Perhap tweak to just do focus?
+  
   
   **Really not sure what has happened here!!!!**
 
@@ -138,7 +138,8 @@ We should fix this, somehow. Similarly for `Laws.flattenImp`.
 
 Most recent first...
 
-
+  - Added `ti` in proofs which just does the current focus.
+  
     *looks like the law needs proper typing*
 
   - The `i` command shows long list of laws ending with `EQV`.

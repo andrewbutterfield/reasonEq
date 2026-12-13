@@ -386,18 +386,15 @@ applyMatchToFocus2 mtch svtms lvvls liveProof
 \subsection{Apply Type-Inference to Current Goal}
 
 \begin{code}
-applyTypeInference :: MonadFail mf => LiveProof -> mf LiveProof
-applyTypeInference liveproof = do
-  let fp = focusPath liveproof
-  let (tz,seq) = focus liveproof
-  let trm = exitTZ tz
-  let sc = conjSC liveproof
-  let vts = getVarTables $ mtchCtxts liveproof
-  let (Assertion ttrm _,_) = mkTypedAsn vts trm sc
-  let (ok,tz') = followTZ fp $ mkTZ ttrm
-  if ok
-  then return $ focus_ (tz',seq) liveproof
-  else fail "zipper problem!"
+applyTypeInference :: LiveProof -> LiveProof
+applyTypeInference liveproof 
+  = let
+    ((trm,fp),seq) = focus liveproof
+    sc = conjSC liveproof
+    vts = getVarTables $ mtchCtxts liveproof
+    (Assertion ttrm _,_) = mkTypedAsn vts trm sc
+    tz' = (ttrm,fp)
+  in focus_ (tz',seq) liveproof
 \end{code}
 
 \newpage

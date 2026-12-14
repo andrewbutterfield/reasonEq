@@ -53,6 +53,11 @@ Fixing bugs as we go.
 
   - `Typing` bugs.
 
+    *The type `Defaults` needs to be a map from `String`, not `Char`*
+
+    It's ok to use the first character to define a default, but we need
+    to cater for longer strings (e.g. `sigma`) if we want to change it's default type.
+
     **PLAN**
 
     We add a new constructor `DT` to var-data, denoting a default type.
@@ -139,7 +144,7 @@ We should fix this, somehow. Similarly for `Laws.flattenImp`.
 Most recent first...
 
   - Added `ti` in proofs which just does the current focus.
-  
+
     *looks like the law needs proper typing*
 
   - The `i` command shows long list of laws ending with `EQV`.

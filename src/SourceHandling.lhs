@@ -275,6 +275,7 @@ isDefItem (DefObs _) = True;
 isDefItem (DefExpr _) = True;
 isDefItem (DefPred _) = True;
 isDefItem (DefStatic _) = True;
+isDefItem (DeclDFlt _ _ _) = True
 isDefItem _ = False
 \end{code}
 
@@ -293,6 +294,8 @@ def2default currdefs (DefPred dynvars)
                         =  changedefs setPred currdefs dynvars
 def2default currdefs (DefStatic dynvars) 
                         =  changedefs setStatic currdefs dynvars
+def2default currdefs (DeclDFlt vc dynvar typ) 
+                        =  currdef -- TO BE FIXED
 def2default currdefs _  =  currdefs --shouldn't occur
 
 changedefs chg currdefs [] = currdefs
@@ -327,7 +330,7 @@ type Context = (Defaults,VarTable)
 \begin{code}
 isDeclItem :: Item -> Bool
 isDeclItem (DeclVar _ _ _)    =  True
-isDeclItem (DeclDFlt _ _ _)   =  True
+-- isDeclItem (DeclDFlt _ _ _)   =  True
 isDeclItem (DeclDLVar _ _ _)  =  True
 isDeclItem (DeclASet _ _)     =  True
 isDeclItem _                  =  False

@@ -53,10 +53,6 @@ Fixing bugs as we go.
 
   - `Typing` bugs.
 
-    *The type `Defaults` needs to be a map from `String`, not `Char`*
-
-    It's ok to use the first character to define a default, but we need
-    to cater for longer strings (e.g. `sigma`) if we want to change it's default type.
 
     **PLAN**
 
@@ -79,13 +75,16 @@ Fixing bugs as we go.
     We have `MatchContext.typeTheTheory`, currently unused.
     Make it a top-level command (currently `ti` working on current theory).
 
-    *in progress - todo*
-
     Need to to display the types in a theory for the `ti` command.
 
-    Right now, `ti` does not change types. We need to figure out how `tvmap`
-    can be used to actually overwrite `Type` components in terms.
+    The type `Defaults` is now a map from `String`, not `Char`
 
+    *in progress - todo*
+
+    Complete followng case: `def2default currdefs (DeclDFlt vc dynvar typ)`
+    Line 295 of SourceHandling
+
+    
 
     
     **NOT DONE** We don't use the canonical map (`tvmap`) 

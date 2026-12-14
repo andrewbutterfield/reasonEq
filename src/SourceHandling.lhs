@@ -200,34 +200,32 @@ as evidenced in the book\cite{UTP-book}:
 \end{tabular}
 
 
-For longer variables we use the above table with their first character.
+For longer variables we use the above table with their first character,
+if they are not explicitly listed in the table.
 \begin{code}
-mkDefault :: [(String,a)] -> Map Char a
-mkDefault sas = M.fromList $ concat $ map twiddle sas
+mkDefault :: [(String,a)] -> Map String a
+mkDefault [] = M.empty
+mkDefault ((keys,thing):rest)
+  = splitKeys thing keys $ mkDefault rest
 
-twiddle :: ([a],b) -> [(a,b)]
-twiddle (xs,y) = map (\x -> (x,y)) xs
+splitKeys :: a -> [Char] -> Map String a -> Map String a
+splitKeys _ [] defaults = defaults
+splitKeys thing (key:keys) dflts
+  = M.insert [key] thing $ splitKeys thing keys dflts
 
-chkDefault :: a -> Map Char a -> String -> a
-chkDefault dd defMap "" = dd
-chkDefault dd defMap (c:_)
-  = case M.lookup c defMap of
-      Nothing -> dd
-      Just d  -> d
-
-defaultClasses :: Map Char VarClass
+defaultClasses :: Map String VarClass
 defaultClasses = mkDefault
   [(['A'..'L']++['N']++['P'..'R']++['T'..'Z'],PredV)
   ,("MSO",ObsV)
   ,("abcdefgh",ExprV),("ijklmn",ObsV),("pqrs",PredV),("uvwxyz",ObsV)]
 
-defaultTypes :: Map Char Type
+defaultTypes :: Map String Type
 defaultTypes = mkDefault
   [(['A'..'L']++['N']++['P'..'R']++['T'..'Z'],bool)
   ,("MSO",ArbType)
   ,("abcdefgh",ArbType),("ijklmn",ArbType),("pqrs",bool),("uvwxyz",ArbType)]
 
-defaultWhen :: Map Char VarWhen
+defaultWhen :: Map String VarWhen
 defaultWhen = mkDefault
   [(['A'..'L']++['N']++['P'..'R']++['T'..'Z'],Static)
   ,("MSO",During "")
@@ -243,7 +241,7 @@ defaultOK
 \newpage
 Bringing it all together:
 \begin{code}
-type Defaults = Map Char (Type,VarClass,VarWhen)
+type Defaults = Map String (Type,VarClass,VarWhen)
 initialDefaults :: Defaults
 initialDefaults
   = M.fromList $ map mrgDefaults 
@@ -264,7 +262,7 @@ default2vartable defs
 
 insertDef2VT vt [] = vt
 insertDef2VT vt ((nc,(typ,vc,vw)):rest)
-  = case addKnownVar (Vbl (jId [nc]) vc vw) typ vt of
+  = case addKnownVar (Vbl (jId nc) vc vw) typ vt of
       Nothing   ->  insertDef2VT vt rest
       Just vt'  ->  insertDef2VT vt' rest
 \end{code}
@@ -302,12 +300,12 @@ changedefs chg currdefs (dynvar:dynvars)
   = changedefs chg (changedef chg dynvar currdefs) dynvars
 
 changedef chg dyn currdefs
-  = case M.lookup c currdefs of
-      Nothing       ->  M.insert c (chg (ArbType,ObsV,vw)) currdefs
-      Just currdef  ->  M.insert c (chg currdef)           currdefs
+  = case M.lookup i currdefs of
+      Nothing       ->  M.insert i (chg (ArbType,ObsV,vw)) currdefs
+      Just currdef  ->  M.insert i (chg currdef)           currdefs
   where
     (Identifier i _,vw) = dynvar2idwhen dyn
-    c = head i
+    -- c = head i
 
 setObs    (t, _,vw)  = (t   , ObsV , vw    )
 setExpr   (t, _,vw)  = (t   , ExprV, vw    )
@@ -684,7 +682,7 @@ determineClass (dflts,vt) id vw
   | ifIsLVarClass ExprV  =  ExprV
   | ifIsLVarClass PredV  =  PredV
   | otherwise        
-    =  case M.lookup (head $ idName id) dflts of
+    =  case M.lookup (idName id) dflts of
          Nothing  ->  ObsV  
          Just (_,vc,_)  ->  vc  
   where
@@ -701,7 +699,7 @@ determineType (dflts,vt) id vw
   = case seekType vt id vw of
       Just typ -> typ
       Nothing  ->
-        case M.lookup (head $ idName id) dflts of
+        case M.lookup (idName id) dflts of
           Nothing         ->  ArbType
           Just (typ,_,_)  ->  typ
 \end{code}

@@ -1,25 +1,63 @@
 
 
-hd_def :
-    = :: 𝔹  (
-      hd :: t(
-        : :: ★  t(
+[(Id "t" 0,TV (Id "3" 0))
+,(Id "1" 0,TC (Id "*" 0) [TV (Id "3" 0)])
+,(Id "2" 0,TV (Id "3" 0))
+,(Id "4" 0,TC (Id "*" 0) [TV (Id "3" 0)])
+,(Id "5" 0,TF (TC (Id "*" 0) [TV (Id "3" 0)]) (TC (Id "*" 0) [TV (Id "3" 0)]))]
 
-@cTTD-Var.tv:
-Id "t" 0
+take first entry out:
 
-@cTTD.tvmap:
-fromList [(Id "t" 0,Id "t" 0),(Id "~1" 0,Id "t" 0),(Id "~2" 0,Id "~2" 0),(Id "~3" 0,Id "~3" 0),(Id "~4" 0,Id "~4" 0),(Id "~5" 0,Id "t" 0),(Id "~6" 0,Id "~2" 0),(Id "~7" 0,Id "~7" 0)]
-          x :: t
-          σ :: ★  t
-          )
-        )
+(Id "t" 0,TV (Id "3" 0))
 
-@cTTD-Var.tv:
-Id "t" 0
+[(Id "1" 0,TC (Id "*" 0) [TV (Id "3" 0)])
+,(Id "2" 0,TV (Id "3" 0))
+,(Id "4" 0,TC (Id "*" 0) [TV (Id "3" 0)])
+,(Id "5" 0,TF (TC (Id "*" 0) [TV (Id "3" 0)]) (TC (Id "*" 0) [TV (Id "3" 0)]))]
 
-@cTTD.tvmap:
-fromList [(Id "t" 0,Id "t" 0),(Id "~1" 0,Id "t" 0),(Id "~2" 0,Id "~2" 0),(Id "~3" 0,Id "~3" 0),(Id "~4" 0,Id "~4" 0),(Id "~5" 0,Id "t" 0),(Id "~6" 0,Id "~2" 0),(Id "~7" 0,Id "~7" 0)]
-      x :: t
-      )
+we want to replace all (Id "3" 0) by (Id "t" 0)
 
+to obtain
+
+[(Id "1" 0,TC (Id "*" 0) [TV (Id "t" 0)])
+,(Id "2" 0,TV (Id "t" 0))
+,(Id "4" 0,TC (Id "*" 0) [TV (Id "t" 0)])
+,(Id "5" 0,TF (TC (Id "*" 0) [TV (Id "t" 0)]) (TC (Id "*" 0) [TV (Id "t" 0)]))]
+
+
+[(Id "~1" 0,TC (Id "*" 0) [TV (Id "t" 0)])
+,(Id "~2" 0,TV (Id "t" 0))
+,(Id "~4" 0,TC (Id "*" 0) [TV (Id "t" 0)])
+,(Id "~5" 0,TF (TC (Id "*" 0) [TV (Id "t" 0)]) (TC (Id "*" 0) [TV (Id "t" 0)]))]
+
+We then want to identify Id "n" 0s that have same type
+
+swap sort
+
+
+[(TV (Id "t" 0),Id "~2" 0)
+,(TC (Id "*" 0) [TV (Id "t" 0)],Id "~1" 0)
+,(TC (Id "*" 0) [TV (Id "t" 0)],Id "~4" 0)
+,(TF (TC (Id "*" 0) [TV (Id "t" 0)]) (TC (Id "*" 0) [TV (Id "t" 0)]),Id "~5" 0)]
+
+
+
+
+[(TC (Id "*" 0) [TV (Id "t" 0)],Id "~1" 0)
+,(TV (Id "t" 0),Id "~2" 0)
+,(TC (Id "*" 0) [TV (Id "t" 0)],Id "~4" 0)
+,(TF (TC (Id "*" 0) [TV (Id "t" 0)]) (TC (Id "*" 0) [TV (Id "t" 0)]),Id "~5" 0)]
+
+
+
+
+fromList 
+
+[(Id "~1" 0
+    ,TC (Id "*" 0) [TV (Id "t" 0)])
+,(Id "~2" 0
+    ,TV (Id "t" 0))
+,(Id "~4" 0
+    ,TC (Id "*" 0) [TV (Id "t" 0)])
+, (Id "~5" 0
+    ,TF (TC (Id "*" 0) [TV (Id "t" 0)]) (TC (Id "*" 0) [TV (Id "t" 0)]))]

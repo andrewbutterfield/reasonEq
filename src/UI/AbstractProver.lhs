@@ -270,7 +270,7 @@ matchFocus ranking liveProof
         ctxts       =  mtchCtxts liveProof
         vts         =  getVarTables ctxts
     in do let (asn',tvmap)  =  mkTypedAsn vts goalt scC 
-          let fits          =  cSubType tvmap
+          let fits          =  (==)
           let mtchs         =  matchInContexts ctxts fits asn'
           let rankedM       =  ranking mtchs
           let clippedM      =  take mmd rankedM
@@ -290,7 +290,7 @@ matchFocusAgainst lawnm liveProof
         ctxts       =  mtchCtxts liveProof
         vts         =  getVarTables ctxts
     in do let (asn',tvmap) = mkTypedAsn vts goalt scC
-          let fits  =  cSubType tvmap
+          let fits  =  (==)
           case matchLawByName asn' lawnm ctxts fits of
             Yes []    -> fail ("No matches against focus for '"++lawnm++"'")
             Yes mtchs -> return $ matches_ mtchs liveProof
@@ -310,7 +310,7 @@ tryFocusAgainst lawnm parts liveProof
         ctxts       =  mtchCtxts liveProof
         vts         =  getVarTables ctxts
     in do let (asn',tvmap) = mkTypedAsn vts goalt scC
-          let fits  =  cSubType tvmap
+          let fits  =  (==)
           tryLawByName asn' lawnm parts ctxts fits
 \end{code}
 

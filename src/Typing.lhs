@@ -14,8 +14,9 @@ module Typing ( TypeVariable
               , TypeEnv(..)
               , isGenTypeVar
               , typeInference
-              , CanonicalMap
+              , TypeVarMap
               , typeVarEquivalence
+              , CanonicalMap
               , TypCmp
               , canoniseTypes
               )
@@ -303,7 +304,7 @@ newTyVar fis = newTypeVariable fis genTypeRoot
 genTypeRoot = '~' -- higher than A-Z,a-z
 isGenTypeVar :: TypeVariable -> Bool
 isGenTypeVar (Identifier (c:_) _)  =  c == genTypeRoot
-isGenTypeVar _                     =  False
+isGenTypeVar _                        =  False
 \end{code}
 
 
@@ -748,36 +749,35 @@ $
 by sorted nested lists, to begin with.
 In reality we may want to also have a map from type-variables to their canonical form.
 \begin{code}
+type TypeVarMap = Map TypeVariable Type
 type CanonicalMap = Map TypeVariable TypeVariable
 -- typeVarEquivalence :: TypeSubst -> ([([TypeVariable],Type)],CanonicalMap)
--- typeVarEquivalence :: TypeSubst -> Map TypeVariable Type
+typeVarEquivalence :: TypeSubst -> Map TypeVariable Type
 typeVarEquivalence tsubst = M.fromList $ tVE $ M.toList tsubst
 
 tVE :: [(TypeVariable,Type)] -> [(TypeVariable,Type)]
 -- non generated typevars occur first
 tVE [] =  []
-tVE tvtyps@((tv,typ):tvtyps')
-  | isGenTypeVar tv = tvtyps -- all gen-types have been mapped over
-  | otherwise = tVE $ tvsMap tv tvtyps'
+tVE tvtyps@((ti,TypeVar tv):tvtyps')
+  | isGenTypeVar ti = tvtyps -- all non-generated type-vars have been processed
+  | otherwise = tVE $ map (tvReplace tv ti) tvtyps'
+-- skip non-typevar types
+tVE (tvtyp:tvtyps) = tvtyp : tVE tvtyps
 
-tvsMap :: TypeVariable -> [(TypeVariable,Type)] -> [(TypeVariable,Type)]
-tvsMap tv [] = []
-tvsMap tv (tvtyp:tvtyps) = tvMap tv tvtyp : tvsMap tv tvtyps
+tvReplace :: TypeVariable -> TypeVariable 
+          -> (TypeVariable,Type) -> (TypeVariable,Type)
+tvReplace tv ti ( tv' , TypeVar tv'' )
+  | tv == tv''  =  (tv',TypeVar ti)
+tvReplace tv ti ( tv' , TypeCons i ts )
+               =  (tv',TypeCons i $ map (tvReplace' tv ti) ts)
+tvReplace tv ti ( tv' , FunType td tr )
+               =  (tv',FunType (tvReplace' tv ti td) (tvReplace' tv ti tr))
+tvReplace _ _ tvt = tvt
 
-tvMap  :: TypeVariable -> (TypeVariable,Type) -> (TypeVariable,Type)
-tvMap tv (tv',typ) = (tv',mapTV tv typ)
-
-mapTV :: TypeVariable -> Type -> Type
-mapTV tv typ = typ -- for now
+tvReplace' :: TypeVariable -> TypeVariable -> Type -> Type
+tvReplace' tv ti typ = snd (tvReplace tv ti (ti,typ))
 \end{code}
 
-  % let
-  %   tvtyps = M.toList tsubst
-  %   eqvtyppairs = map mkEqvTypePair $ pdbg "tvtyps" tvtyps
-  %   groups = sort $ groupByType eqvtyppairs
-  %   canonMap = mkCanonicalMap $ pdbg "groups" groups
-  %   canonGrps = mapsnd (mkCanonicalTypes canonMap) groups
-  % in (canonGrps,canonMap)
 
 
 We switch to having ordered lists of equivalent type-variables
@@ -864,7 +864,7 @@ mkCanonicalTypes canon typ = typ
 
 mkCanonicalFields canon (i,ts) = (i,map (mkCanonicalTypes canon) ts)
 
-applyMap :: Ord a => Map a a -> a -> a
+applyMap :: CanonicalMap -> TypeVariable -> TypeVariable
 applyMap mapping x 
   = case M.lookup x mapping of
       Nothing -> x

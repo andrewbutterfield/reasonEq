@@ -36,6 +36,8 @@ Fixing bugs as we go.
 #### Bugs Found
 
 
+  - Need to plumb revised typing in. Still getting `: :: ★  ~1(` using `ti`.
+
   - Invoking `req -d -r` results in loading dev theories, 
   but `inDevMode` somehow ends up being false. 
   Had to move `ti` command to "userspace" as a temporary workaround.

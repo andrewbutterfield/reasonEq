@@ -701,23 +701,23 @@ whose inferred type is a type-variable generated
 as part of the inferencing algorithm.
 
 \begin{code}
-mkTypedAsn :: [VarTable] -> Term -> SideCond -> (Assertion, CanonicalMap)
+mkTypedAsn :: [VarTable] -> Term -> SideCond -> (Assertion, TypeVarMap)
 mkTypedAsn vts term0 sc0 
   = case typeInference vts term0 of
       But msgs ->  addTypeInfo sc0 (typingerror "badTI") term0 M.empty
-      Yes (typ1,term1,typsub)  ->  
-        let (Assertion term2 sc1,tvmap) = addTypeInfo sc0 typ1 term1 typsub
-        in (mkAsn (chkTermTypDefs vts tvmap term2) sc1,tvmap)
+      Yes (typ1,term1,typsub)  ->  addTypeInfo sc0 typ1 term1 typsub
+        -- let (Assertion term2 sc1,tvmap) = addTypeInfo sc0 typ1 term1 typsub
+        -- in (mkAsn (chkTermTypDefs vts tvmap term2) sc1,tvmap)
   where
     genTypeErr = '@' -- lower than A-Z,a-z
     typingerror str = TypeVar $ jId (genTypeErr : str)
 
 addTypeInfo :: SideCond -> Type -> Term -> TypeSubst
-            -> (Assertion, CanonicalMap)
+            -> (Assertion, TypeVarMap)
 addTypeInfo sc typ term typsub 
-  = let _ = typeVarEquivalence typsub
+  = let tvmap = typeVarEquivalence typsub
         asn = mkAsn term sc
-    in (asn,error "CanonicalMap deprecated") 
+    in (asn,tvmap) 
 
 chkTermTypDefs :: [VarTable] -> CanonicalMap -> Term -> Term
 

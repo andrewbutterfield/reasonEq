@@ -715,9 +715,9 @@ mkTypedAsn vts term0 sc0
 addTypeInfo :: SideCond -> Type -> Term -> TypeSubst
             -> (Assertion, CanonicalMap)
 addTypeInfo sc typ term typsub 
-  = let (tvstyps,tvmap) = typeVarEquivalence typsub
+  = let _ = typeVarEquivalence typsub
         asn = mkAsn term sc
-    in (asn,tvmap) 
+    in (asn,error "CanonicalMap deprecated") 
 
 chkTermTypDefs :: [VarTable] -> CanonicalMap -> Term -> Term
 

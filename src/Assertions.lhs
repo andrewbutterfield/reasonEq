@@ -722,12 +722,19 @@ addTypeInfo sc typ term typsub
 chkTermTypDefs :: [VarTable] -> CanonicalMap -> Term -> Term
 
 chkTermTypDefs vts tvmap term@(Var typ@(TypeVar tv) v)
-  = case M.lookup (pdbn "cTTD-Var.tv" tv) (pdbn "cTTD.tvmap" tvmap) of
-      Just canon | isGenTypeVar (pdbn "cTTD.canon" canon) ->  jVar (pdbn "cTTD.chkDefault" $ chkDefault vts v typ) v
-      _                               ->  term
+  = case M.lookup tv tvmap of
+      Just canon | isGenTypeVar canon
+        ->  jVar (chkDefault vts v (TypeVar canon)) v
+      _ ->  term
 
 chkTermTypDefs vts tvmap t@(Cons typ sb n ts)
-  = Cons typ sb n $ map (chkTermTypDefs vts tvmap) ts
+  = case M.lookup n tvmap of
+      Just canon | isGenTypeVar canon
+         ->  Cons (chkDefault vts nv (TypeVar canon)) sb n ts'
+      _  ->  Cons typ sb n ts'
+  where 
+    nv = StaticVar n
+    ts' =  map (chkTermTypDefs vts tvmap) ts
 
 -- chkTermTypDefs vts (Bnd  typ n vs tm)
 -- chkTermTypDefs vts (Lam  typ n vl tm)

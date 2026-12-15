@@ -1223,6 +1223,8 @@ vMatch''' _ _ bind (KnownVar _ _) vC vP
   | vC == vP                           =  bindVarToVar vP vC bind
 vMatch''' _ _ bind (KnownTerm (Var _ v)) vC vP
   | vC == v                            =  bindVarToVar vP vC bind
+vMatch''' _ _ bind (DefaultType _) vC vP
+  | vC == vP                           =  bindVarToVar vP vC bind
 vMatch''' vts fits bind GenericVar vC vP
   = case lookupVarTables vts vC of
       (InstanceVar v) | v == vP     ->  bindVarToVar vP vC bind

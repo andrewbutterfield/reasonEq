@@ -164,9 +164,9 @@ dynvar2idwhen (DynVar ('_':rest)) = (jId rest,Before)
 -- look for last of the remaining underscores, if any
 dynvar2idwhen (DynVar dv)
   = case findlast (== '_') dv of
-      Nothing  ->  (jId dv,Static)
-      Just (before,[])  -> (jId before,After)
-      Just (before,d)   -> (jId before,During d)
+      Nothing           ->  (jId dv,Static)
+      Just (before,[])  ->  (jId before,After)
+      Just (before,d)   ->  (jId before,During d)
 \end{code}
 
 \begin{code}
@@ -241,7 +241,8 @@ defaultOK
 \newpage
 Bringing it all together:
 \begin{code}
-type Defaults = Map String (Type,VarClass,VarWhen)
+type DefaultTriple = (Type,VarClass,VarWhen)
+type Defaults = Map String DefaultTriple
 initialDefaults :: Defaults
 initialDefaults
   = M.fromList $ map mrgDefaults 
@@ -295,13 +296,23 @@ def2default currdefs (DefPred dynvars)
 def2default currdefs (DefStatic dynvars) 
                         =  changedefs setStatic currdefs dynvars
 def2default currdefs (DeclDFlt vc dynvar typ) 
-                        =  currdef -- TO BE FIXED
+                        =  changedefs id currdefs [dynvar]
 def2default currdefs _  =  currdefs --shouldn't occur
 
+changedefs ::
+  (DefaultTriple -> DefaultTriple)
+  -> Map String DefaultTriple
+  -> [DynVar]
+  -> Map String DefaultTriple
 changedefs chg currdefs [] = currdefs
 changedefs chg currdefs (dynvar:dynvars)
   = changedefs chg (changedef chg dynvar currdefs) dynvars
 
+changedef ::
+  (DefaultTriple -> DefaultTriple)
+  -> DynVar
+  -> Map String DefaultTriple
+  -> Map String DefaultTriple
 changedef chg dyn currdefs
   = case M.lookup i currdefs of
       Nothing       ->  M.insert i (chg (ArbType,ObsV,vw)) currdefs
@@ -309,11 +320,11 @@ changedef chg dyn currdefs
   where
     (Identifier i _,vw) = dynvar2idwhen dyn
     -- c = head i
-
-setObs    (t, _,vw)  = (t   , ObsV , vw    )
-setExpr   (t, _,vw)  = (t   , ExprV, vw    )
-setPred   (_, _,vw)  = (bool, PredV, vw    )
-setStatic (t,vc,_ )  = (t   , vc   , Static)
+setObs,setExpr,setPred,setStatic :: DefaultTriple -> DefaultTriple
+setObs     (t, _,vw)  = (t   , ObsV , vw    )
+setExpr    (t, _,vw)  = (t   , ExprV, vw    )
+setPred    (_, _,vw)  = (bool, PredV, vw    )
+setStatic  (t,vc,_ )  = (t   , vc   , Static)
 \end{code}
 
 \newpage

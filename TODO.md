@@ -53,6 +53,10 @@ Fixing bugs as we go.
 
   - `Typing` bugs.
 
+    *`typeVarEquivalence` does completely the wrong thing*.
+
+    Fixing this is underway
+
 
     **PLAN**
 

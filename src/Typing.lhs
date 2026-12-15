@@ -708,27 +708,18 @@ into a equivalence $s \cong t$, which results in the following:
 \end{eqnarray*}
 We immediately get the following equivalence classes:
 $
-  \setof{\sim_1}, \setof{\sim_2,\sim_3,t}, \setof{\sim_4}, \setof{\sim_5}
+  \setof{\sim_1}, \setof{t,\sim_2,\sim_3}, \setof{\sim_4}, \setof{\sim_5}
 $.
-We note that $\sim_1$ and $\sim_4$ map to the same things,
-so they are also equivalent:
-$$
-  \setof{\sim_1,\sim_4}, \setof{\sim_2,\sim_3,t}, \setof{\sim_5}
-$$
-So, for every type-variable, we want to answer the following two questions:
-\begin{itemize}
-  \item What other type-variables are equivalent?
-  \item Which of the equivalent type-variables should be the chosen representative?
-\end{itemize}
-We never want to choose a pattern type-variable,
-so we will choose the candidate type-variable $\sim_i$ 
-with the lowest-valued subscript $i$.
-The above example simplifies to:
+What we now do is start with non-generated type-variables
+ (here just $t$) and substitute,
+in this case mapping $\sim_2$ and $\sim_3$ to $t$.
 \begin{eqnarray*}
-   \sim_1 &\mapsto& \sim_2^*
-\\ \sim_5 &\mapsto& (\sim_2^* \fun \sim_2^*)
+   \sim_1 &\mapsto& t^*
+\\ \sim_2 &\mapsto & t
+\\ \sim_4 &\mapsto& t^*
+\\ \sim_5 &\mapsto& (t^* \fun t^*)
+\\ \sim_3 &\mapsto& t
 \end{eqnarray*}
-
 Example coded up:
 \begin{code}
 hdConsTl = M.fromList 
@@ -758,16 +749,36 @@ by sorted nested lists, to begin with.
 In reality we may want to also have a map from type-variables to their canonical form.
 \begin{code}
 type CanonicalMap = Map TypeVariable TypeVariable
-typeVarEquivalence :: TypeSubst -> ([([TypeVariable],Type)],CanonicalMap)
-typeVarEquivalence tsubst = 
-  let
-    tvtyps = M.toList tsubst
-    eqvtyppairs = map mkEqvTypePair tvtyps
-    groups = sort $ groupByType eqvtyppairs
-    canonMap = mkCanonicalMap groups
-    canonGrps = mapsnd (mkCanonicalTypes canonMap) groups
-  in (canonGrps,canonMap)
+-- typeVarEquivalence :: TypeSubst -> ([([TypeVariable],Type)],CanonicalMap)
+-- typeVarEquivalence :: TypeSubst -> Map TypeVariable Type
+typeVarEquivalence tsubst = M.fromList $ tVE $ M.toList tsubst
+
+tVE :: [(TypeVariable,Type)] -> [(TypeVariable,Type)]
+-- non generated typevars occur first
+tVE [] =  []
+tVE tvtyps@((tv,typ):tvtyps')
+  | isGenTypeVar tv = tvtyps -- all gen-types have been mapped over
+  | otherwise = tVE $ tvsMap tv tvtyps'
+
+tvsMap :: TypeVariable -> [(TypeVariable,Type)] -> [(TypeVariable,Type)]
+tvsMap tv [] = []
+tvsMap tv (tvtyp:tvtyps) = tvMap tv tvtyp : tvsMap tv tvtyps
+
+tvMap  :: TypeVariable -> (TypeVariable,Type) -> (TypeVariable,Type)
+tvMap tv (tv',typ) = (tv',mapTV tv typ)
+
+mapTV :: TypeVariable -> Type -> Type
+mapTV tv typ = typ -- for now
 \end{code}
+
+  % let
+  %   tvtyps = M.toList tsubst
+  %   eqvtyppairs = map mkEqvTypePair $ pdbg "tvtyps" tvtyps
+  %   groups = sort $ groupByType eqvtyppairs
+  %   canonMap = mkCanonicalMap $ pdbg "groups" groups
+  %   canonGrps = mapsnd (mkCanonicalTypes canonMap) groups
+  % in (canonGrps,canonMap)
+
 
 We switch to having ordered lists of equivalent type-variables
 \begin{eqnarray*}

@@ -386,15 +386,15 @@ applyMatchToFocus2 mtch svtms lvvls liveProof
 \subsection{Apply Type-Inference to Current Goal}
 
 \begin{code}
-applyTypeInference :: LiveProof -> LiveProof
+applyTypeInference :: LiveProof -> (LiveProof,TypeVarMap)
 applyTypeInference liveproof 
   = let
     ((trm,fp),seq) = focus liveproof
     sc = conjSC liveproof
     vts = getVarTables $ mtchCtxts liveproof
-    (Assertion ttrm _,_) = mkTypedAsn vts trm sc
+    (Assertion ttrm _,tvmap) = mkTypedAsn vts trm sc
     tz' = (ttrm,fp)
-  in focus_ (tz',seq) liveproof
+  in ( focus_ (tz',seq) liveproof, tvmap )
 \end{code}
 
 \newpage

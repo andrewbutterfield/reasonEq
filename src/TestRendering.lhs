@@ -564,8 +564,8 @@ trVariableSetU = trvariableset trIdU
 trvariableset trid vs = "{" ++ trvariablel trid (S.toList vs) ++ "}"
 trvariablel trid = seplist "," $ trvar trid
 
-trMap     trK trD m     = "{" ++ trMapLets trK trD (M.assocs m) ++ "}"
-trMapLets trK trD kds   = seplist "," (trMapLet trK trD) kds
+trMap     trK trD m     = "{ " ++ trMapLets trK trD (M.assocs m) ++ " }"
+trMapLets trK trD kds   = seplist " , " (trMapLet trK trD) kds
 trMapLet  trK trD (k,d) = trK k ++ " " ++ _maplet ++ "  "++ trD d
 \end{code}
 

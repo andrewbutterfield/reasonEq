@@ -760,7 +760,7 @@ tVE :: [(TypeVariable,Type)] -> [(TypeVariable,Type)]
 tVE [] =  []
 tVE tvtyps@((ti,TypeVar tv):tvtyps')
   | isGenTypeVar ti = tvtyps -- all non-generated type-vars have been processed
-  | otherwise = tVE $ map (tvReplace tv ti) tvtyps'
+  | otherwise = (tv,TypeVar ti) : ( tVE $ map (tvReplace tv ti) tvtyps' )
 -- skip non-typevar types
 tVE (tvtyp:tvtyps) = tvtyp : tVE tvtyps
 

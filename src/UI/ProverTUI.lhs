@@ -582,9 +582,10 @@ typeCurrentGoal = ( "ti"
 
 typeGoal :: REPLCmd (REqState, LiveProof)
 typeGoal _ state@( reqs, liveProof) = do
-  let liveProof' = applyTypeInference liveProof
+  let (liveProof',tvmap) = applyTypeInference liveProof
   putStrLn "goal typing done"
   putStrLn $ shFocusType 4 $ fst $ fst $ focus liveProof'
+  putStrLn $ unlines' ["type-var mapping",trMap trId trType tvmap]
   userPause
   return ( reqs, liveProof' )
 \end{code}
